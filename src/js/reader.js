@@ -751,9 +751,11 @@
   // ---------- Chapter menu overlay: full-screen frosted navigation built from the Contents list ----------
   const menuRoot = document.querySelector('[data-reader-menu]');
   const menuToggle = menuRoot?.querySelector('.reader-menu__toggle');
+  const menuOpenButtons = document.querySelectorAll('[data-menu-open]');
   const menuOverlay = document.querySelector('[data-reader-menu-overlay]');
   const menuCloseBtn = menuOverlay?.querySelector('[data-menu-close]');
   const menuList = menuOverlay?.querySelector('[data-chapter-list]');
+  let lastMenuTrigger = menuToggle || null;
 
   const chapterThumbs = {
     I: '../assets/illustrations/salon-main-area-watercolour-01-cutout.png',
@@ -768,7 +770,7 @@
     menuRoot?.classList.toggle('is-open', open);
     menuOverlay.classList.toggle('is-open', open);
     document.body.classList.toggle('is-menu-open', open);
-    menuToggle?.setAttribute('aria-expanded', String(open));
+    menuOpenButtons.forEach((btn) => btn.setAttribute('aria-expanded', String(open)));
     menuOverlay.inert = !open;
     if (open) {
       menuCloseBtn?.focus({ preventScroll: true });
@@ -851,7 +853,14 @@
       textWrap.className = 'reader-menu__text';
       const t = document.createElement('span');
       t.className = 'reader-menu__tt';
-      t.textContent = tt;
+      const tRoman = document.createElement('span');
+      tRoman.className = 'reader-menu__tt-roman';
+      tRoman.textContent = tt;
+      const tItalic = document.createElement('span');
+      tItalic.className = 'reader-menu__tt-italic';
+      tItalic.setAttribute('aria-hidden', 'true');
+      tItalic.textContent = tt;
+      t.append(tRoman, tItalic);
       const meta = document.createElement('span');
       meta.className = 'reader-menu__meta';
       const ch = document.createElement('span');
@@ -870,9 +879,12 @@
     });
   }
 
-  menuToggle?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    setChapterMenu(!menuOverlay?.classList.contains('is-open'));
+  menuOpenButtons.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      lastMenuTrigger = btn;
+      setChapterMenu(!menuOverlay?.classList.contains('is-open'));
+    });
   });
   menuCloseBtn?.addEventListener('click', closeChapterMenu);
   menuOverlay?.addEventListener('click', (e) => {
@@ -886,7 +898,7 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && menuOverlay?.classList.contains('is-open')) {
       closeChapterMenu();
-      menuToggle?.focus({ preventScroll: true });
+      lastMenuTrigger?.focus({ preventScroll: true });
     }
   });
   setChapterMenu(false);
