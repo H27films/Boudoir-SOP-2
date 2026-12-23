@@ -66,3 +66,10 @@ body{background:var(--desk);color:var(--ink);font-family:var(--fb);padding:28px 
 .svc-hero .svc-code{position:absolute;right:0;bottom:-5.4mm;z-index:1;font-family:var(--fnum);font-weight:600;font-variation-settings:"opsz" 100,"wght" 580;font-size:76pt;line-height:1;letter-spacing:-.02em;color:var(--ink);pointer-events:none;white-space:nowrap}
 .svc-hero + .ed{margin-top:0}
 
+/* TREATMENT STEPS HORIZONTAL FLOW (Menus 1A, 1B, 2A, 2B, 3A, 3B, 5A, 5B) */
+.tsteps{position:relative;display:flex;align-items:flex-start;justify-content:space-between;width:100%;list-style:none;margin:0;padding:0}
+.tsteps__step{position:relative;z-index:1;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+.tsteps__n{width:6.4mm;height:6.4mm;border-radius:50%;background:rgba(200,196,188,.22);display:flex;align-items:center;justify-content:center;font-family:var(--fu);font-style:normal;font-weight:500;font-size:6.2pt;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:3.4mm}
+.tsteps__l{font-family:var(--fb);font-size:8.6pt;line-height:1.24;color:var(--ink);display:block}
+.tsteps__line{position:absolute;height:.5pt;background:rgba(200,196,188,.65);pointer-events:none;transform:translateY(-50%);z-index:0}
+

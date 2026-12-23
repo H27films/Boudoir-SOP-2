@@ -2678,8 +2678,8 @@ body.is-menu-open {
   outline: none;
 }
 
-.reader-menu__list:hover .reader-menu__item:not(:hover),
-.reader-menu__list:focus-within .reader-menu__item:not(:focus-visible):not(:hover) {
+.reader-menu__list:has(.reader-menu__item:hover) .reader-menu__item:not(:hover),
+.reader-menu__list:has(.reader-menu__item:focus-visible) .reader-menu__item:not(:focus-visible) {
   color: rgba(34, 33, 31, 0.42);
 }
 

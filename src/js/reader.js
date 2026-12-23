@@ -962,6 +962,35 @@
     observer.observe(hero);
   }
 
+  // Position faint horizontal connecting lines strictly between Treatment Steps circles
+  function layoutTreatmentSteps(scope = document) {
+    scope.querySelectorAll('.tsteps').forEach((list) => {
+      const listRect = list.getBoundingClientRect();
+      if (!listRect.width || !list.offsetWidth) return;
+      const scale = list.offsetWidth / listRect.width;
+      const circles = Array.from(list.querySelectorAll('.tsteps__n'));
+      list.querySelectorAll('.tsteps__line').forEach((el) => el.remove());
+      if (circles.length < 2) return;
+      const gap = list.offsetWidth * (3.8 / 111); // ~3.8mm clear gap around each circle
+
+      for (let i = 0; i < circles.length - 1; i++) {
+        const a = circles[i].getBoundingClientRect();
+        const b = circles[i + 1].getBoundingClientRect();
+        const startX = (a.right - listRect.left) * scale + gap;
+        const endX = (b.left - listRect.left) * scale - gap;
+        const centerY = ((a.top + a.bottom) / 2 - listRect.top) * scale;
+        if (endX <= startX) continue;
+        const line = document.createElement('span');
+        line.className = 'tsteps__line';
+        line.setAttribute('aria-hidden', 'true');
+        line.style.left = `${startX.toFixed(2)}px`;
+        line.style.width = `${(endX - startX).toFixed(2)}px`;
+        line.style.top = `${centerY.toFixed(2)}px`;
+        list.appendChild(line);
+      }
+    });
+  }
+
   // Responsive resizing
   window.addEventListener('resize', () => {
     if (activeEdition === 'flipbook') scaleFlipbook();
@@ -969,7 +998,13 @@
   });
 
   // Initialize
+  layoutTreatmentSteps(scrollSection);
   buildHeroPreviews();
   buildFlipbook();
   scaleFlipbook();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      layoutTreatmentSteps(document);
+    });
+  }
 })();
