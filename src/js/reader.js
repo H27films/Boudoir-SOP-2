@@ -484,41 +484,55 @@
     const spreadEls = Array.from(scrollSection.querySelectorAll('.spread'));
     host.innerHTML = '';
 
-    // Single front cover at top, in its own row so row N matches leaf N
-    if (coverEl) {
+    // Front and back covers side by side in the top row, so row 0 matches leaf 0
+    const backCoverEl = scrollSection.querySelector('.single.back-cover');
+    const coverEls = [coverEl, backCoverEl].filter(Boolean);
+    if (coverEls.length) {
       const row = document.createElement('div');
       row.className = 'overview-row';
 
-      const slot = document.createElement('button');
-      slot.type = 'button';
-      slot.className = 'overview-slot';
-      slot.dataset.kind = 'cover';
-      slot.setAttribute('aria-label', 'Open cover in Flipbook Edition');
+      coverEls.forEach((el) => {
+        const isBack = el === backCoverEl;
 
-      const scaler = document.createElement('div');
-      scaler.className = 'overview-scaler';
+        const slot = document.createElement('button');
+        slot.type = 'button';
+        slot.className = 'overview-slot';
+        slot.dataset.kind = 'cover';
+        slot.setAttribute('aria-label', isBack
+          ? 'Open back cover in Flipbook Edition'
+          : 'Open cover in Flipbook Edition');
 
-      const book = document.createElement('div');
-      book.className = 'overview-book overview-book--cover';
-      book.style.setProperty('--ov-right', '5.5mm');
+        const scaler = document.createElement('div');
+        scaler.className = 'overview-scaler';
 
-      const clone = coverEl.cloneNode(true);
-      clone.classList.remove('single');
-      sanitizeClonedSvgIds(clone, 'ov-cover-');
-      book.appendChild(clone);
+        const book = document.createElement('div');
+        book.className = isBack
+          ? 'overview-book overview-book--cover overview-book--back'
+          : 'overview-book overview-book--cover';
+        book.style.setProperty(isBack ? '--ov-left' : '--ov-right', '2mm');
 
-      const hinge = document.createElement('div');
-      hinge.className = 'overview-hinge';
-      book.appendChild(hinge);
+        const clone = el.cloneNode(true);
+        clone.classList.remove('single');
+        sanitizeClonedSvgIds(clone, isBack ? 'ov-back-' : 'ov-cover-');
+        book.appendChild(clone);
 
-      scaler.appendChild(book);
-      slot.appendChild(scaler);
-      slot.addEventListener('click', () => {
-        currentLeaf = 0;
-        updateFlipbookVisuals(true);
-        selectEdition('flipbook', true);
+        if (!isBack) {
+          const hinge = document.createElement('div');
+          hinge.className = 'overview-hinge';
+          book.appendChild(hinge);
+        }
+
+        scaler.appendChild(book);
+        slot.appendChild(scaler);
+        slot.addEventListener('click', () => {
+          currentLeaf = isBack ? totalLeaves : 0;
+          ensureFlipbookBuilt();
+          updateFlipbookVisuals(true);
+          selectEdition('flipbook', true);
+        });
+        row.appendChild(slot);
       });
-      row.appendChild(slot);
+
       host.appendChild(row);
     }
 

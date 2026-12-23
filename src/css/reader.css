@@ -3372,3 +3372,27 @@ body.is-menu-open {
 .overview-book--page::after {
   display: none;
 }
+
+/* Back cover in Overview: paper stack on the left edge (back-of-book side) */
+.overview-book--back::after {
+  display: none;
+}
+
+.overview-book--back::before {
+  display: block;
+  right: 100%;
+  left: auto;
+  width: var(--ov-left, 5.5mm);
+  background: repeating-linear-gradient(
+    to right,
+    #eceae4 0px,
+    #eceae4 1.3px,
+    #cfcac0 1.3px,
+    #cfcac0 2.2px
+  );
+  border-left: 1px solid rgba(90, 86, 80, 0.28);
+  border-top: 1px solid rgba(180, 176, 168, 0.5);
+  border-bottom: 1px solid rgba(120, 116, 108, 0.45);
+  box-shadow: inset -2px 0 5px rgba(30, 28, 24, 0.15);
+}
+
