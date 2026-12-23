@@ -334,6 +334,8 @@ body {
   display: block;
   text-align: left;
   position: relative;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
   background: var(--paper);
   box-shadow: 0 22px 46px rgba(28, 24, 20, 0.14), 0 4px 12px rgba(28, 24, 20, 0.08);
   transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1), opacity 340ms ease, box-shadow 420ms ease;
@@ -1469,7 +1471,7 @@ body {
 }
 
 .book-leaf.is-far {
-  visibility: hidden;
+  display: none;
 }
 
 .book-face {
