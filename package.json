@@ -1,0 +1,19 @@
+{
+  "name": "boudoir-sop-publication",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BOUDOIR S.O.P. 2026 static editorial publication",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node server.js",
+    "start": "node server.js",
+    "lint": "node --check server.js && node --check scripts/build.js && node --check src/js/reader.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

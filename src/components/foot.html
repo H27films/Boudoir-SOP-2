@@ -1,0 +1,79 @@
+  </section>
+
+  <section id="flipbook-edition" class="edition-panel flipbook-edition" aria-label="Flipbook Edition on marble">
+    <div class="marble-surface" aria-hidden="true"></div>
+    <div class="marble-vignette" aria-hidden="true"></div>
+
+    <div class="flipbook-header">
+      <p class="flipbook-header__kicker">02 · Flipbook Edition</p>
+      <p class="flipbook-header__hint">Click either page edge or use arrow keys to turn pages</p>
+    </div>
+
+    <div id="flipbook-stage" class="flipbook-stage">
+      <button type="button" id="edge-prev" class="book-edge-btn book-edge-btn--prev" aria-label="Previous spread">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <polyline points="10 3 5 8 10 13"/>
+        </svg>
+      </button>
+
+      <div id="book-scaler" class="book-scaler">
+        <div id="book-rig" class="book-rig is-cover-front">
+          <div class="book-table-shadow" aria-hidden="true"></div>
+          <div class="book-spine-notch" aria-hidden="true"></div>
+          <div class="paper-stack paper-stack--left" aria-hidden="true"></div>
+          <div class="paper-stack paper-stack--right" aria-hidden="true"></div>
+          <div id="book-leaves" class="book-leaves"></div>
+          <div class="book-cast-shadow book-cast-shadow--left" aria-hidden="true"></div>
+          <div class="book-cast-shadow book-cast-shadow--right" aria-hidden="true"></div>
+          <div class="book-spine-shadow" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <button type="button" id="edge-next" class="book-edge-btn book-edge-btn--next" aria-label="Next spread">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <polyline points="6 3 11 8 6 13"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="flipbook-controls">
+      <div class="flipbook-nav-row">
+        <button type="button" id="flipbook-prev" class="flipbook-btn">
+          <span aria-hidden="true">←</span>
+          <span>Previous</span>
+        </button>
+        <div id="flipbook-status" class="flipbook-status" aria-live="polite">Cover <span>01 of 87</span></div>
+        <button type="button" id="flipbook-next" class="flipbook-btn">
+          <span>Next</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <div class="flipbook-scrubber">
+        <label for="flipbook-range" class="sr-only">Jump to spread</label>
+        <input id="flipbook-range" class="flipbook-range" type="range" min="0" max="21" value="0" step="1">
+      </div>
+
+      <div class="flipbook-chapters" aria-label="Jump to chapter">
+        <button type="button" class="flipbook-chapter-btn is-active" data-target-leaf="0">Cover</button>
+        <button type="button" class="flipbook-chapter-btn" data-target-leaf="1">Contents</button>
+        <button type="button" class="flipbook-chapter-btn" data-target-leaf="2">I. About</button>
+        <button type="button" class="flipbook-chapter-btn" data-target-leaf="3">II. Front Desk</button>
+        <button type="button" class="flipbook-chapter-btn" data-target-leaf="8">III. Menu &amp; Services</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="overview-edition" class="edition-panel overview-edition" aria-label="Spread Overview">
+    <div class="overview-plaster" aria-hidden="true"></div>
+    <div class="overview-edition__head">
+      <p class="overview-edition__label">03 · Spread Overview</p>
+    </div>
+    <div id="overview-stream" class="overview-stream"></div>
+  </section>
+</div>
+
+<script src="js/reader.js" defer></script>
+</body>
+</html>
+

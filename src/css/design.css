@@ -1,0 +1,68 @@
+/* ==========================================================
+   design.css: BOUDOIR S.O.P. 2026 tokens and page templates
+   Source of truth for look and layout. See DESIGN.md.
+   ========================================================== */
+
+/* Fonts: files in assets/fonts */
+@font-face { font-family: "Cormorant Garamond"; font-weight: 300; font-style: normal; src: url("../../assets/fonts/CormorantGaramond-Light.ttf") format("truetype"); }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 400; font-style: normal; src: url("../../assets/fonts/CormorantGaramond-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-style: normal; src: url("../../assets/fonts/CormorantGaramond-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Crimson Pro"; font-weight: 400; font-style: normal; src: url("../../assets/fonts/CrimsonPro-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Crimson Pro"; font-weight: 400; font-style: italic; src: url("../../assets/fonts/CrimsonPro-Italic.ttf") format("truetype"); }
+@font-face { font-family: "Inter"; font-weight: 400; font-style: normal; src: url("../../assets/fonts/Inter_18pt-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-style: normal; src: url("../../assets/fonts/Inter_18pt-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Imbue"; font-weight: 100 900; font-style: normal; font-display: block; src: url("../../assets/fonts/Imbue-VariableFont_opsz,wght.ttf") format("truetype"); }
+
+:root{--paper:#F4F2EE;--ink:#22211F;--muted:#66635D;--rule:#C8C4BC;--desk:#E6E3DC;
+--fd:"Cormorant Garamond",Georgia,serif;--fb:"Crimson Pro",Georgia,serif;--fu:"Inter",Helvetica,Arial,sans-serif;--fnum:"Imbue","Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--desk);color:var(--ink);font-family:var(--fb);padding:28px 0 60px;-webkit-font-smoothing:antialiased}
+.spread{display:flex;justify-content:center;gap:0;margin:0 auto 36px;box-shadow:0 18px 40px rgba(34,33,31,.12);width:max-content;background:var(--paper)}
+.page{width:148mm;height:210mm;background:var(--paper);position:relative;overflow:hidden;flex:0 0 148mm}
+.page.left{padding:18mm 20mm 20mm 17mm}
+.page.right{padding:18mm 17mm 20mm 20mm}
+.single{margin:0 auto 36px;box-shadow:0 18px 40px rgba(34,33,31,.12);width:148mm}
+.eyebrow{font-family:var(--fu);font-size:6.5pt;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.folio{position:absolute;bottom:9mm;left:0;right:0;text-align:center;font-family:var(--fu);font-size:7pt;color:var(--muted);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.rule{border:0;border-top:.6pt solid var(--rule)}
+/* COVER */
+.cover{padding:16mm 17mm 18mm 17mm;display:flex;flex-direction:column}
+.cover .mast{font-family:var(--fd);font-weight:300;font-size:13pt;letter-spacing:.42em;text-transform:uppercase;text-align:center;margin-bottom:8mm}
+.cover h1{font-family:var(--fd);font-weight:300;font-size:58pt;line-height:.95;letter-spacing:.04em;text-align:center}
+.cover .sub{font-family:var(--fb);font-style:italic;font-size:11pt;color:var(--muted);text-align:center;margin:4mm 0 7mm}
+.cover img{width:100%;height:116mm;object-fit:cover;object-position:50% 45%;display:block}
+.cover .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end}
+/* CONTENTS */
+.contents h2{font-family:var(--fd);font-weight:300;font-size:38pt;letter-spacing:.04em;margin:6mm 0 9mm;line-height:1}
+.toc{list-style:none;border-top:.6pt solid var(--rule)}
+.toc li{display:grid;grid-template-columns:12mm 1fr auto;align-items:baseline;padding:4.2mm 0;border-bottom:.6pt solid var(--rule)}
+.toc .rn{font-family:var(--fd);font-size:12pt;color:var(--muted)}
+.toc .tt{font-family:var(--fd);font-weight:400;font-size:15pt;letter-spacing:.02em}
+.toc .pg{font-family:var(--fu);font-size:7.5pt;color:var(--muted);font-variant-numeric:tabular-nums}
+.photo-page img{width:100%;height:150mm;object-fit:contain;display:block;margin-top:6mm}
+.caption{font-family:var(--fu);font-size:6pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3mm}
+/* ABOUT */
+.ch-num{font-family:var(--fd);font-weight:300;font-size:44pt;line-height:1;margin-top:2mm}
+.ch-title{font-family:var(--fd);font-weight:400;font-size:26pt;letter-spacing:.03em;margin:2mm 0 4mm}
+.lede{font-family:var(--fb);font-style:italic;font-size:11.5pt;line-height:1.4;margin-bottom:4mm}
+.body{font-family:var(--fb);font-size:9pt;line-height:1.45;margin-bottom:2.4mm}
+.sub-h{font-family:var(--fu);font-size:6.5pt;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:3.6mm 0 1.2mm;font-weight:500}
+.ed{width:100%;border-collapse:collapse;margin-top:2mm}
+.ed td{font-family:var(--fb);font-size:8.6pt;padding:1.2mm 0;border-top:.6pt solid var(--rule);vertical-align:top}
+.ed td:first-child{font-family:var(--fu);font-size:6.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);width:34%;padding-top:2.2mm}
+.ed tr:last-child td{border-bottom:.6pt solid var(--rule)}
+.plan img{width:100%;height:150mm;object-fit:contain;display:block;margin-top:6mm}
+
+.flower{position:absolute;left:-6mm;bottom:-16mm;width:46mm;height:auto;mix-blend-mode:multiply;pointer-events:none}
+.outlet{display:grid;grid-template-columns:68mm 31mm;column-gap:12mm;align-items:start}
+.outlet .ed{margin-top:0;width:68mm}
+.badge{width:31mm;height:31mm;object-fit:cover;display:block;margin:0}
+.flower-plan{position:absolute;right:-8mm;bottom:-42mm;width:46mm;height:auto;transform:scaleX(-1);mix-blend-mode:multiply;pointer-events:none}
+.plan img.flower-plan{position:absolute;right:-8mm;bottom:-42mm;width:46mm;height:auto;margin:0;transform:scaleX(-1);mix-blend-mode:multiply}
+
+/* MENU INTRO OVERSIZED DIDONE CODE */
+.svc-hero{position:relative;display:flex;align-items:flex-end;justify-content:space-between;min-height:24mm;margin:4mm 0 0;padding:3mm 0 3.2mm;overflow:hidden}
+.svc-hero .svc-name{position:relative;z-index:2;max-width:74mm;margin:0;font:400 16.5pt/1.16 var(--fd);letter-spacing:.015em;color:var(--ink)}
+.svc-hero .svc-code{position:absolute;right:0;bottom:-5.4mm;z-index:1;font-family:var(--fnum);font-weight:600;font-variation-settings:"opsz" 100,"wght" 580;font-size:76pt;line-height:1;letter-spacing:-.02em;color:var(--ink);pointer-events:none;white-space:nowrap}
+.svc-hero + .ed{margin-top:0}
+

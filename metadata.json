@@ -1,0 +1,6 @@
+{
+  "name": "BOUDOIR S.O.P. 2026",
+  "description": "BOUDOIR S.O.P. 2026 static editorial publication for Boudoir nail salon, with Scroll, Flipbook, and Overview editions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
