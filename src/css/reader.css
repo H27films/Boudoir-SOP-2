@@ -942,19 +942,19 @@ body {
 }
 
 .edition-choice:hover .edition-choice__title,
-.edition-choice.is-selected .edition-choice__title {
+.edition-choices:not(:has(.edition-choice:hover, .edition-choice:active)) .edition-choice.is-selected .edition-choice__title {
   transform: translateX(3px);
 }
 
 .edition-choice:hover .edition-choice__title::after,
-.edition-choice.is-selected .edition-choice__title::after {
+.edition-choices:not(:has(.edition-choice:hover, .edition-choice:active)) .edition-choice.is-selected .edition-choice__title::after {
   transform: scaleX(1);
 }
 
 .edition-choice:hover .edition-choice__num,
 .edition-choice:hover .edition-choice__arrow,
-.edition-choice.is-selected .edition-choice__num,
-.edition-choice.is-selected .edition-choice__arrow {
+.edition-choices:not(:has(.edition-choice:hover, .edition-choice:active)) .edition-choice.is-selected .edition-choice__num,
+.edition-choices:not(:has(.edition-choice:hover, .edition-choice:active)) .edition-choice.is-selected .edition-choice__arrow {
   color: var(--ink);
 }
 
@@ -2139,6 +2139,20 @@ body {
 }
 
 /* ---------- Responsive Adjustments ---------- */
+@media (min-width: 641px) and (max-width: 1120px) {
+  .edition-hero {
+    min-height: auto;
+    padding: 28px clamp(20px, 3.6vw, 36px) 28px;
+    justify-content: flex-start;
+    gap: 18px;
+  }
+
+  .hero-collage {
+    margin: 8px 0 12px;
+    padding: 14px 0 20px;
+  }
+}
+
 @media (max-width: 1120px) {
   .collage-photo--mini {
     display: none;
@@ -2158,7 +2172,7 @@ body {
     width: clamp(232px, 28vw, 320px);
     height: auto;
     aspect-ratio: 352 / 419;
-    margin-bottom: -32px;
+    margin-bottom: -8px;
   }
 
   .hero-collage__right {
@@ -2187,9 +2201,8 @@ body {
 
 @media (min-width: 641px) and (max-width: 860px) {
   .edition-hero {
-    min-height: 100svh;
-    min-height: 100vh;
-    padding: 28px clamp(20px, 3.6vw, 34px) 26px;
+    min-height: auto;
+    padding: 26px clamp(20px, 3.6vw, 34px) 26px;
   }
 
   .edition-hero__top {
@@ -2218,7 +2231,8 @@ body {
     grid-template-columns: minmax(182px, 1.06fr) minmax(168px, 0.88fr) minmax(192px, 1.06fr);
     gap: clamp(12px, 2.1vw, 20px);
     max-width: 100%;
-    padding: 20px 0 18px;
+    margin: 4px 0 10px;
+    padding: 12px 0 16px;
   }
 
   .hero-collage__left {
@@ -2298,7 +2312,7 @@ body {
     width: clamp(190px, 28vw, 248px);
     height: auto;
     aspect-ratio: 352 / 419;
-    margin: 14px auto -24px;
+    margin: 14px auto 0;
   }
 
   .hero-collage__right {
@@ -2527,7 +2541,7 @@ body {
     grid-area: visuals;
     display: block;
     z-index: 4;
-    height: 336px;
+    height: 366px;
     width: 100%;
     max-width: 262px;
     margin: 0;
@@ -2538,7 +2552,7 @@ body {
 
   .collage-preview--scroll {
     position: absolute;
-    top: 108px;
+    top: 138px;
     left: var(--mobile-sop-left);
     width: 112px;
     height: 159px;
@@ -2557,7 +2571,7 @@ body {
 
   .collage-preview--flipbook {
     position: absolute;
-    top: 222px;
+    top: 252px;
     left: calc(var(--mobile-sop-left) + 76px);
     right: auto;
     width: 124px;
@@ -2604,7 +2618,7 @@ body {
     align-self: start;
     width: 156px;
     height: 185px;
-    margin: 2px -6px 0 0;
+    margin: 32px -6px 0 0;
     left: 0;
     top: 0;
     z-index: 1;
@@ -2687,8 +2701,9 @@ body {
     transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .hero-collage__right .edition-choice.is-selected .edition-choice__short::after,
-  .hero-collage__right .edition-choice:active .edition-choice__short::after {
+  .hero-collage__right .edition-choice:hover .edition-choice__short::after,
+  .hero-collage__right .edition-choice:active .edition-choice__short::after,
+  .hero-collage__right .edition-choices:not(:has(.edition-choice:hover, .edition-choice:active)) .edition-choice.is-selected .edition-choice__short::after {
     transform: scaleX(1);
   }
 
