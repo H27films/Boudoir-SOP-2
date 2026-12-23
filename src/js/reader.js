@@ -213,6 +213,35 @@
     if (!flipbookBuilt) buildFlipbook();
   }
 
+  function teardownFlipbook() {
+    clearTimeout(flipTimer);
+    flipTimer = null;
+    isTurning = false;
+    const rig = document.getElementById('book-rig');
+    rig?.classList.remove('is-flipping-forward', 'is-flipping-back');
+    const leavesHost = document.getElementById('book-leaves');
+    if (leavesHost) {
+      leavesHost.querySelectorAll('img').forEach((img) => {
+        img.removeAttribute('src');
+        img.removeAttribute('data-fb-src');
+      });
+      leavesHost.innerHTML = '';
+    }
+    leafEls = [];
+    flipbookBuilt = false;
+  }
+
+  function teardownOverview() {
+    const host = document.getElementById('overview-stream');
+    if (host) {
+      host.querySelectorAll('img').forEach((img) => {
+        img.removeAttribute('src');
+      });
+      host.innerHTML = '';
+    }
+    overviewBuilt = false;
+  }
+
   // Avoid duplicate SVG <marker> IDs when cloning pages from the scroll view
   function sanitizeClonedSvgIds(root, prefix) {
     const idMap = new Map();
@@ -278,9 +307,7 @@
       const isFar = distance > 2;
       leaf.classList.toggle('is-flipped', flipped);
       leaf.classList.toggle('is-far', isFar);
-      if (!isFar) {
-        hydrateLeafImages(leaf, true);
-      }
+      hydrateLeafImages(leaf, !isFar);
 
       // Proper physical stacking order
       if (flipped) {
@@ -599,6 +626,17 @@
       }
     });
 
+    const isCompactViewport = window.innerWidth <= 780;
+    if (activeEdition !== 'flipbook') {
+      clearTimeout(flipTimer);
+      flipTimer = null;
+      isTurning = false;
+      if (isCompactViewport && flipbookBuilt) teardownFlipbook();
+    }
+    if (activeEdition !== 'overview' && isCompactViewport && overviewBuilt) {
+      teardownOverview();
+    }
+
     if (activeEdition === 'flipbook') {
       ensureFlipbookBuilt();
       requestAnimationFrame(() => {
@@ -635,7 +673,10 @@
       covClone.classList.remove('single');
       covClone.classList.add('static-cover-page');
       sanitizeClonedSvgIds(covClone, 'st-cov-');
-      optimizeClonedImages(covClone);
+      covClone.querySelectorAll('img').forEach((img) => {
+        img.loading = 'eager';
+        img.decoding = 'async';
+      });
       staticScrollHost.innerHTML = '';
       staticScrollHost.appendChild(covClone);
     }
@@ -665,6 +706,7 @@
         col.appendChild(wrap);
       });
 
+      optimizeClonedImages(col);
       scrollCanvas.innerHTML = '';
       scrollCanvas.appendChild(col);
     }
@@ -743,6 +785,7 @@
       book.appendChild(gutter);
 
       wrap.appendChild(book);
+      optimizeClonedImages(wrap);
       flipCanvas.innerHTML = '';
       flipCanvas.appendChild(wrap);
     }
@@ -773,6 +816,7 @@
         col.appendChild(sp);
       });
 
+      optimizeClonedImages(col);
       ovCanvas.innerHTML = '';
       ovCanvas.appendChild(col);
     }

@@ -6,7 +6,6 @@
 /* Fonts: files in assets/fonts */
 @font-face { font-family: "Cormorant Garamond"; font-weight: 300; font-style: normal; src: url("../../assets/fonts/CormorantGaramond-Light.ttf") format("truetype"); }
 @font-face { font-family: "Cormorant Garamond"; font-weight: 400; font-style: normal; src: url("../../assets/fonts/CormorantGaramond-Regular.ttf") format("truetype"); }
-@font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-style: normal; src: url("../../assets/fonts/CormorantGaramond-Medium.ttf") format("truetype"); }
 @font-face { font-family: "Crimson Pro"; font-weight: 400; font-style: normal; src: url("../../assets/fonts/CrimsonPro-Regular.ttf") format("truetype"); }
 @font-face { font-family: "Crimson Pro"; font-weight: 400; font-style: italic; src: url("../../assets/fonts/CrimsonPro-Italic.ttf") format("truetype"); }
 @font-face { font-family: "Inter"; font-weight: 400; font-style: normal; src: url("../../assets/fonts/Inter_18pt-Regular.ttf") format("truetype"); }
