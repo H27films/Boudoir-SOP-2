@@ -25,7 +25,9 @@
     { label: 'Contents', leaf: 1 },
     { label: 'I. About', leaf: 2 },
     { label: 'II. Front Desk', leaf: 3 },
-    { label: 'III. Menu & Services', leaf: 9 }
+    { label: 'III. Menu & Services', leaf: 9 },
+    { label: 'IV. Inventory', leaf: 38 },
+    { label: 'V. POS & Cash', leaf: 41 }
   ];
 
   // Smooth gradual animated scroll with cubic ease-in-out
@@ -259,6 +261,8 @@
     if (edgeNext) edgeNext.disabled = atEnd;
 
     // Highlight active chapter link
+    const chaptersBar = document.querySelector('.flipbook-chapters');
+    let activeChapterBtn = null;
     document.querySelectorAll('.flipbook-chapter-btn').forEach((btn) => {
       const target = Number(btn.dataset.targetLeaf);
       let isCurrent = false;
@@ -270,7 +274,18 @@
           : currentLeaf >= target;
       }
       btn.classList.toggle('is-active', isCurrent);
+      if (isCurrent) activeChapterBtn = btn;
     });
+
+    if (chaptersBar && activeChapterBtn && chaptersBar.scrollWidth > chaptersBar.clientWidth + 4) {
+      const targetLeft =
+        activeChapterBtn.offsetLeft -
+        (chaptersBar.clientWidth - activeChapterBtn.offsetWidth) / 2;
+      chaptersBar.scrollTo({
+        left: Math.max(0, targetLeft),
+        behavior: immediate || prefersReducedMotion ? 'auto' : 'smooth',
+      });
+    }
   }
 
   function animateTurn(targetLeaf, direction) {
@@ -321,9 +336,21 @@
 
   function goToLeaf(targetLeaf) {
     const clamped = Math.max(0, Math.min(totalLeaves, targetLeaf));
-    if (clamped === currentLeaf) return;
+    if (clamped === currentLeaf && !isTurning) return;
+
+    clearTimeout(flipTimer);
+    if (isTurning) {
+      const rig = document.getElementById('book-rig');
+      isTurning = false;
+      rig?.classList.remove('is-flipping-forward', 'is-flipping-back');
+      leafEls.forEach((leaf) => leaf.classList.remove('is-turning'));
+    }
 
     const delta = Math.abs(clamped - currentLeaf);
+    if (delta === 0) {
+      updateFlipbookVisuals(true);
+      return;
+    }
     if (delta === 1) {
       animateTurn(clamped, clamped > currentLeaf ? 'forward' : 'back');
       return;
@@ -689,11 +716,30 @@
   const heroCollage = document.querySelector('.hero-collage');
   const scrollPreviewCard = document.querySelector('.collage-preview--scroll');
   const flipPreviewCard = document.querySelector('.collage-preview--flipbook');
+  const scrollPreviewCanvas = document.getElementById('preview-canvas-scroll');
+  const overviewPreviewCanvas = document.getElementById('preview-canvas-overview');
+  const mobileHeroQuery = window.matchMedia('(max-width: 640px)');
+
+  const syncMobilePreviewHost = () => {
+    const targetCard = mobileHeroQuery.matches ? flipPreviewCard : scrollPreviewCard;
+    if (!targetCard) return;
+    if (scrollPreviewCanvas && scrollPreviewCanvas.parentElement !== targetCard) {
+      targetCard.appendChild(scrollPreviewCanvas);
+    }
+    if (overviewPreviewCanvas && overviewPreviewCanvas.parentElement !== targetCard) {
+      targetCard.appendChild(overviewPreviewCanvas);
+    }
+  };
+  syncMobilePreviewHost();
+  mobileHeroQuery.addEventListener?.('change', () => {
+    syncMobilePreviewHost();
+    setSpotlight(null);
+  });
 
   const setSpotlight = (target) => {
     if (!heroCollage) return;
     scrollPreviewCard?.classList.remove('is-spotlight', 'is-mode-scroll', 'is-mode-overview');
-    flipPreviewCard?.classList.remove('is-spotlight');
+    flipPreviewCard?.classList.remove('is-spotlight', 'is-mode-scroll', 'is-mode-overview');
 
     if (!target) {
       heroCollage.classList.remove('has-hover');
@@ -703,6 +749,17 @@
 
     heroCollage.classList.add('has-hover');
     heroCollage.dataset.spotlight = target;
+
+    if (mobileHeroQuery.matches) {
+      if (target === 'flipbook') {
+        flipPreviewCard?.classList.add('is-spotlight');
+      } else if (target === 'overview') {
+        flipPreviewCard?.classList.add('is-spotlight', 'is-mode-overview');
+      } else {
+        flipPreviewCard?.classList.add('is-spotlight', 'is-mode-scroll');
+      }
+      return;
+    }
 
     if (target === 'flipbook') {
       flipPreviewCard?.classList.add('is-spotlight');
