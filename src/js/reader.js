@@ -482,11 +482,13 @@
 
     const coverEl = scrollSection.querySelector('.single');
     const spreadEls = Array.from(scrollSection.querySelectorAll('.spread'));
-    const totalCount = (coverEl ? 1 : 0) + spreadEls.length;
     host.innerHTML = '';
 
-    // Single front cover at top
+    // Single front cover at top, in its own row so row N matches leaf N
     if (coverEl) {
+      const row = document.createElement('div');
+      row.className = 'overview-row';
+
       const slot = document.createElement('button');
       slot.type = 'button';
       slot.className = 'overview-slot';
@@ -516,55 +518,51 @@
         updateFlipbookVisuals(true);
         selectEdition('flipbook', true);
       });
-      host.appendChild(slot);
+      row.appendChild(slot);
+      host.appendChild(row);
     }
 
-    // All interior double-page spreads below
+    // Each interior spread is shown as two single pages side by side
     spreadEls.forEach((spreadEl, idx) => {
       const leafIndex = idx + 1; // Spread 02-03 -> leaf 1, Spread 04-05 -> leaf 2, etc.
-      const leftFolio = String(leafIndex * 2).padStart(2, '0');
-      const rightFolio = String(leafIndex * 2 + 1).padStart(2, '0');
-
-      const slot = document.createElement('button');
-      slot.type = 'button';
-      slot.className = 'overview-slot';
-      slot.dataset.kind = 'spread';
-      slot.setAttribute('aria-label', `Open pages ${leftFolio} to ${rightFolio} in Flipbook Edition`);
-
-      const scaler = document.createElement('div');
-      scaler.className = 'overview-scaler';
-
-      const book = document.createElement('div');
-      book.className = 'overview-book overview-book--spread';
-
-      // Realistic page-stack thickness shift down the publication
-      const progress = leafIndex / Math.max(totalCount - 1, 1);
-      const leftMm = (1.2 + progress * 4.4).toFixed(2);
-      const rightMm = (5.6 - progress * 4.4).toFixed(2);
-      book.style.setProperty('--ov-left', `${leftMm}mm`);
-      book.style.setProperty('--ov-right', `${rightMm}mm`);
+      const row = document.createElement('div');
+      row.className = 'overview-row';
 
       const pages = Array.from(spreadEl.querySelectorAll('.page'));
       pages.forEach((pageEl, pIdx) => {
+        const isLeftPage = pIdx === 0;
+        const folio = String(leafIndex * 2 + pIdx).padStart(2, '0');
+
+        const slot = document.createElement('button');
+        slot.type = 'button';
+        slot.className = 'overview-slot';
+        slot.dataset.kind = 'page';
+        slot.setAttribute('aria-label', `Open page ${folio} in Flipbook Edition`);
+
+        const scaler = document.createElement('div');
+        scaler.className = 'overview-scaler';
+
+        const book = document.createElement('div');
+        book.className = 'overview-book overview-book--cover overview-book--page'
+          + (isLeftPage ? ' overview-book--page-left' : '');
+
         const clone = pageEl.cloneNode(true);
         sanitizeClonedSvgIds(clone, `ov-s${idx}-p${pIdx}-`);
         optimizeClonedImages(clone);
         book.appendChild(clone);
+
+        scaler.appendChild(book);
+        slot.appendChild(scaler);
+        slot.addEventListener('click', () => {
+          currentLeaf = Math.min(leafIndex, totalLeaves);
+          ensureFlipbookBuilt();
+          updateFlipbookVisuals(true);
+          selectEdition('flipbook', true);
+        });
+        row.appendChild(slot);
       });
 
-      const gutter = document.createElement('div');
-      gutter.className = 'overview-gutter';
-      book.appendChild(gutter);
-
-      scaler.appendChild(book);
-      slot.appendChild(scaler);
-      slot.addEventListener('click', () => {
-        currentLeaf = Math.min(leafIndex, totalLeaves);
-        ensureFlipbookBuilt();
-        updateFlipbookVisuals(true);
-        selectEdition('flipbook', true);
-      });
-      host.appendChild(slot);
+      host.appendChild(row);
     });
 
     overviewBuilt = true;
@@ -588,8 +586,7 @@
     const scale = Math.max(0.24, Math.min(maxSpreadW / spreadNativeW, 0.56));
 
     host.querySelectorAll('.overview-slot').forEach((slot) => {
-      const isCover = slot.dataset.kind === 'cover';
-      const w = (isCover ? coverNativeW : spreadNativeW) * scale;
+      const w = coverNativeW * scale;
       const h = nativeH * scale;
       slot.style.width = `${Math.round(w)}px`;
       slot.style.height = `${Math.round(h)}px`;

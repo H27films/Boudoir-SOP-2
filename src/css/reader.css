@@ -3359,3 +3359,16 @@ body.is-menu-open {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Overview: each spread shown as two single pages side by side */
+.overview-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* Single pages in Overview have no stacked paper edge, on either side */
+.overview-book--page::after {
+  display: none;
+}
