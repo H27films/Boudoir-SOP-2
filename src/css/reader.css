@@ -1983,7 +1983,7 @@ body {
 
 /* Each zoomed-out item wrapper reserves exact scaled layout dimensions */
 @media (max-width: 780px) {
-  .overview-stream .overview-spine { margin: -14px 0 16px; }
+  .overview-stream .overview-spine { margin: -14px 0 0; }
 }
 
 /* Flat spine under the covers: spans both covers and the 16px gap between them */
@@ -1993,7 +1993,7 @@ body {
   align-self: center;
   width: calc(296mm * var(--ov-scale, .5) + 16px);
   height: calc(9mm * var(--ov-scale, .5));
-  margin: -26px 0 26px; /* closer to the covers, more room before Contents */
+  margin: -26px 0 -6px; /* closer to the covers, more room before Contents */
 }
 
 .overview-spine__face {
