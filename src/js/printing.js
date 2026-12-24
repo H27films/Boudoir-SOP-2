@@ -19,7 +19,8 @@
         { file: 'binding-types-open.jpeg', caption: 'Four binding types: open' },
         { file: 'binding-softcover.jpeg', caption: 'Softcover, perfect bound' },
         { file: 'binding-spiral-brass.jpeg', caption: 'Spiral-bound, brass wire-O' },
-        { file: 'binding-spiral-silver.jpeg', caption: 'Spiral-bound, silver wire-O' }
+        { file: 'binding-spiral-silver.jpeg', caption: 'Spiral-bound, silver wire-O' },
+        { file: 'binding-size-comparison.jpeg', caption: 'Size comparison' }
       ]
     }
   };
