@@ -1982,6 +1982,53 @@ body {
 }
 
 /* Each zoomed-out item wrapper reserves exact scaled layout dimensions */
+@media (max-width: 780px) {
+  .overview-stream .overview-spine { margin: -14px 0 16px; }
+}
+
+/* Flat spine under the covers: spans both covers and the 16px gap between them */
+.overview-spine {
+  position: relative;
+  flex: none;
+  align-self: center;
+  width: calc(296mm * var(--ov-scale, .5) + 16px);
+  height: calc(9mm * var(--ov-scale, .5));
+  margin: -26px 0 26px; /* closer to the covers, more room before Contents */
+}
+
+.overview-spine__face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(296mm + 16px / var(--ov-scale, .5));
+  height: 9mm;
+  padding: 0 7mm;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  white-space: nowrap;
+  line-height: 1;
+  color: #22211f;
+  background: linear-gradient(#e6e4df, #f3f2ef 30%, #f3f2ef 70%, #e2e0db);
+  box-shadow: 0 5mm 9mm rgba(0, 0, 0, .18), 0 1mm 2mm rgba(0, 0, 0, .14);
+  transform: scale(var(--ov-scale, .5));
+  transform-origin: top left;
+}
+
+.overview-spine__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 6mm;
+  letter-spacing: .03em;
+}
+
+.overview-spine__end {
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  font-size: 3mm;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
 .overview-slot {
   position: relative;
   display: block;

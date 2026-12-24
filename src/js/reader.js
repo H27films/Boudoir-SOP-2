@@ -534,6 +534,16 @@
       });
 
       host.appendChild(row);
+
+      // Flat spine (option C), shown under the two covers in Spread Overview only
+      const spine = document.createElement('div');
+      spine.className = 'overview-spine';
+      spine.setAttribute('role', 'img');
+      spine.setAttribute('aria-label', 'Book spine: S.O.P., Boudoir 2026');
+      spine.innerHTML = '<div class="overview-spine__face">'
+        + '<span class="overview-spine__title">S.O.P.</span>'
+        + '<span class="overview-spine__end">Boudoir // 2026</span></div>';
+      host.appendChild(spine);
     }
 
     // Each interior spread is shown as two single pages side by side
@@ -598,6 +608,8 @@
       isMobile ? 540 : 620
     );
     const scale = Math.max(0.24, Math.min(maxSpreadW / spreadNativeW, 0.56));
+
+    host.style.setProperty('--ov-scale', scale.toFixed(4));
 
     host.querySelectorAll('.overview-slot').forEach((slot) => {
       const w = coverNativeW * scale;
