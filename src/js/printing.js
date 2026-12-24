@@ -8,7 +8,7 @@
   var VIEWS = {
     export: {
       title: 'Export',
-      intro: 'Export options will appear here.',
+      intro: 'Save a simple PDF for reading or an office printer. The ivory page colour is included.',
       images: null
     },
     binding: {
@@ -101,11 +101,63 @@
       body.appendChild(grid);
     }
 
+    if (key === 'export') body.appendChild(buildExport());
+
     void panel.offsetWidth;
     panel.classList.add('is-open');
     panel.scrollTop = 0;
     document.body.classList.add('printing-open');
     panel.querySelector('.printing-view__close').focus();
+  }
+
+  // k scales the 148 x 210mm page; rounded down so a page never spills onto a second sheet
+  var SIZES = {
+    a4: { label: 'A4 · 210 × 297 mm', page: '210mm 297mm', k: 1.4142 },
+    b5: { label: 'B5 · 176 × 250 mm', page: '176mm 250mm', k: 1.189 }
+  };
+
+  function buildExport() {
+    var box = document.createElement('div');
+    box.className = 'printing-export';
+    box.innerHTML =
+      '<p class="printing-view__label">Size</p>' +
+      '<label><input type="radio" name="size" value="a4" checked> ' + SIZES.a4.label + '</label>' +
+      '<label><input type="radio" name="size" value="b5"> ' + SIZES.b5.label + '</label>' +
+      '<label class="is-soon"><input type="radio" disabled> 210 × 270 mm (coming soon)</label>' +
+      '<p class="printing-view__label">Type</p>' +
+      '<label><input type="radio" checked> Simple PDF</label>' +
+      '<label class="is-soon"><input type="radio" disabled> Printer PDF (coming soon)</label>' +
+      '<button type="button" class="printing-export__save">Save PDF</button>' +
+      '<p class="printing-export__hint">In the print window, choose “Save as PDF”.</p>';
+    box.querySelector('.printing-export__save').addEventListener('click', function () {
+      savePdf(SIZES[box.querySelector('input[name="size"]:checked').value]);
+    });
+    return box;
+  }
+
+  function savePdf(size) {
+    var style = document.getElementById('print-size');
+    if (!style) {
+      style = document.createElement('style');
+      style.id = 'print-size';
+      document.head.appendChild(style);
+    }
+    style.textContent = '@media print {' +
+      '@page { size: ' + size.page + '; margin: 0; }' +
+      '* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }' +
+      'html, body { margin: 0 !important; padding: 0 !important; background: var(--paper, #f3f2ef) !important; }' +
+      '.printing-view { display: none !important; }' +
+      '.scroll-edition, .scroll-edition * { animation: none !important; transition: none !important; }' +
+      '.scroll-edition .spread { display: block !important; page-break-after: auto !important; }' +
+      '.scroll-edition .page { zoom: ' + size.k + '; margin: 0 auto !important; box-shadow: none !important;' +
+      ' opacity: 1 !important; transform: none !important; break-after: page; }' +
+      '}';
+
+    var images = Array.prototype.slice.call(document.querySelectorAll('.scroll-edition img'));
+    Promise.all(images.map(function (img) {
+      img.loading = 'eager';
+      return img.decode().catch(function () {});
+    })).then(function () { window.print(); });
   }
 
   function closePanel() {

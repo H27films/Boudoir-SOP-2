@@ -164,3 +164,9 @@ body.printing-open {
   transition-delay: calc(350ms + var(--i, 0) * 120ms);
 }
 
+
+.printing-export { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-family: var(--fb); font-size: 16px; }
+.printing-export .printing-view__label { margin-top: 16px; }
+.printing-export .is-soon { opacity: .45; }
+.printing-export__save { margin-top: 20px; padding: 12px 28px; border: 1px solid currentColor; background: none; cursor: pointer; font-family: var(--fu); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: inherit; }
+.printing-export__hint { margin: 0; font-size: 13px; opacity: .65; }

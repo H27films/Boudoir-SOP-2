@@ -934,7 +934,7 @@
 
   printButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      window.print();
+      document.querySelector('[data-printing-open="export"]')?.click();
     });
   });
 
