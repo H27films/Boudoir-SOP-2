@@ -156,7 +156,7 @@
       '<p class="printing-view__label">Size</p>' +
       '<label><input type="radio" name="size" value="a4" checked> ' + SIZES.a4.label + '</label>' +
       '<label><input type="radio" name="size" value="b5"> ' + SIZES.b5.label + '</label>' +
-      '<label class="is-soon"><input type="radio" disabled> 210 × 270 mm (coming soon)</label>' +
+      '<label class="is-soon"><input type="radio" disabled> 210 × 274 mm (coming soon)</label>' +
       '<p class="printing-view__label">Type</p>' +
       '<label><input type="radio" checked> Simple PDF</label>' +
       '<label class="is-soon"><input type="radio" disabled> Printer PDF (coming soon)</label>' +

@@ -8,11 +8,11 @@ How the book becomes a PDF, and what must be true before it goes to a printer.
 
 | | A4 | B5 | Custom |
 |---|---|---|---|
-| Trim size | 210 × 297 mm | 176 × 250 mm | 210 × 270 mm |
-| With 3 mm bleed | 216 × 303 mm | 182 × 256 mm | 216 × 276 mm |
+| Trim size | 210 × 297 mm | 176 × 250 mm | 210 × 274 mm |
+| With 3 mm bleed | 216 × 303 mm | 182 × 256 mm | 216 × 280 mm |
 | Simple PDF | Ready | Ready | Needs its own layout |
 
-A4 and B5 are enlargements of the 148 × 210 mm page design (about 141% and 119%). 210 × 270 mm is a different shape, so it needs its own layout.
+A4 and B5 are enlargements of the 148 × 210 mm page design (about 141% and 119%). 210 × 274 mm is a different shape, so it needs its own layout.
 
 ## 2. Two kinds of PDF
 
@@ -68,7 +68,7 @@ Text is edited only in `src/chapters/`. Both sizes and both PDF kinds use it. Pl
 
 ## 7. Ask the printer
 
-1. Which trim size do you recommend: A4, B5 or 210 × 270 mm?
+1. Which trim size do you recommend: A4, B5 or 210 × 274 mm?
 2. Which binding, and how much inner margin does it need?
 3. Bleed and crop mark requirements?
 4. PDF standard and colour profile?
@@ -78,7 +78,7 @@ Text is edited only in `src/chapters/`. Both sizes and both PDF kinds use it. Pl
 
 ## 8. Print menu (to build next)
 
-1. Choose size: A4, B5 or 210 × 270 mm.
+1. Choose size: A4, B5 or 210 × 274 mm.
 2. Choose type: Simple PDF or Printer PDF.
 3. Simple opens the browser's print window.
 4. Printer downloads a PDF made in advance with Vivliostyle. A web page cannot run Vivliostyle's command line tool itself.
