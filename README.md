@@ -52,3 +52,7 @@ Directories and files will be added as the publication is developed; generated o
 ## Getting started
 
 This repository is the source of truth for the publication. As the project is built, follow `PROJECT_INSTRUCTIONS.md`, `DESIGN.md`, and `CONTENT_GUIDELINES.md` before making changes in their respective areas. Confirm printer specifications before producing final print files.
+
+## Printing
+
+See [PRINT.md](PRINT.md).
