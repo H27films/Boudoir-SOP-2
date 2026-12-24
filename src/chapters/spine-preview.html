@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boudoir S.O.P. spine preview (perfect bound)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3f2ef;
+    --ink: #22211f;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Inter', Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #d9d8d4;
+    font-family: var(--sans);
+    color: var(--ink);
+  }
+  header { padding: 22px 28px 0; }
+  header h1 { margin: 0 0 6px; font-family: var(--serif); font-weight: 400; font-size: 28px; }
+  header p { margin: 0; font-size: 12px; letter-spacing: .08em; color: rgba(34,33,31,.7); }
+
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center;
+    padding: 18px 28px; margin-top: 16px;
+    background: rgba(255,255,255,.55);
+    border-bottom: 1px solid rgba(0,0,0,.08);
+    font-size: 13px;
+  }
+  .controls label { display: flex; gap: 8px; align-items: center; }
+  .controls input[type=range] { width: 180px; }
+  .controls output { min-width: 56px; font-variant-numeric: tabular-nums; }
+  .warn { padding: 10px 28px; font-size: 12px; color: #7a4a1c; min-height: 16px; }
+
+  .stage { display: flex; justify-content: center; padding: 36px 20px 60px; }
+  .spine-wrap { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+
+  /* Spine at real height: 250 mm (B5 trim). Width comes from page count and paper. */
+  .spine {
+    width: var(--w, 6mm);
+    height: 250mm;
+    background: var(--paper);
+    border-left: 1px solid rgba(0,0,0,.08);
+    border-right: 1px solid rgba(0,0,0,.08);
+    box-shadow: 0 14px 26px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5mm 0;   /* small inset so text is near the ends, not on the edge */
+    overflow: hidden;
+  }
+  .spine .txt { writing-mode: vertical-rl; white-space: nowrap; line-height: 1; }
+  /* Each option fills the spine, so the top text and bottom text split to the two ends */
+  .spine-opt {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Option C: title at the top (reads first), Boudoir // 2026 at the bottom (reads last) */
+  .title-serif {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: var(--tfs, 4mm);
+    letter-spacing: .03em;
+  }
+  .end-sans {
+    font-family: var(--sans);
+    font-size: var(--efs, 2.6mm);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+  }
+
+  /* Option A: S.O.P. large */
+  .sop { font-family: var(--serif); font-weight: 400; font-size: 11mm; letter-spacing: .04em; line-height: 1; }
+  .brand, .year { font-family: var(--sans); font-size: 2.4mm; letter-spacing: .3em; text-transform: uppercase; }
+
+  /* Option B: small title */
+  .small-title { font-family: var(--sans); font-size: 2mm; letter-spacing: .22em; text-transform: uppercase; }
+
+  .hidden { display: none !important; }
+  .caption { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(34,33,31,.65); text-align: center; }
+  .note { max-width: 520px; font-size: 12px; line-height: 1.55; color: rgba(34,33,31,.7); padding: 0 20px; text-align: center; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Spine preview: perfect bound</h1>
+  <p>Drawn at real height (250 mm). Set the width to match your page count and paper.</p>
+</header>
+
+<div class="controls">
+  <label>Spine width
+    <input id="width" type="range" min="3" max="20" step="0.5" value="6">
+    <output id="widthOut">6.0 mm</output>
+  </label>
+  <label>Option
+    <select id="option">
+      <option value="c" selected>C: Standard Operating Procedures + Boudoir // 2026</option>
+      <option value="a">A: S.O.P. (large)</option>
+      <option value="b">B: Standard Operating Procedures (small)</option>
+      <option value="none">No spine text</option>
+    </select>
+  </label>
+  <label>View size
+    <input id="zoom" type="range" min="0.5" max="3" step="0.1" value="1.2">
+    <output id="zoomOut">1.2x</output>
+  </label>
+</div>
+<div id="warn" class="warn"></div>
+
+<main class="stage">
+  <div class="spine-wrap">
+    <div id="spineBox">
+      <div id="spine" class="spine">
+        <!-- Option C -->
+        <div id="optC" class="spine-opt">
+          <span class="txt title-serif">S.O.P.</span>
+          <span class="txt end-sans">Boudoir // 2026</span>
+        </div>
+        <!-- Option A -->
+        <div id="optA" class="spine-opt hidden">
+          <span class="txt brand">Boudoir</span>
+          <span class="txt sop">S.O.P.</span>
+          <span class="txt year">// 2026</span>
+        </div>
+        <!-- Option B -->
+        <div id="optB" class="spine-opt hidden">
+          <span class="txt small-title">Standard Operating Procedures</span>
+          <span class="txt year">Boudoir // 2026</span>
+        </div>
+      </div>
+    </div>
+    <p class="caption" id="cap">Option C</p>
+    <p class="note">Preview only. The final spine width must come from your printer's paper thickness and page count. The printer's template is the final reference for position and size.</p>
+  </div>
+</main>
+
+<script>
+  const width = document.getElementById('width');
+  const widthOut = document.getElementById('widthOut');
+  const option = document.getElementById('option');
+  const zoom = document.getElementById('zoom');
+  const zoomOut = document.getElementById('zoomOut');
+  const spine = document.getElementById('spine');
+  const spineBox = document.getElementById('spineBox');
+  const optC = document.getElementById('optC');
+  const optA = document.getElementById('optA');
+  const optB = document.getElementById('optB');
+  const warn = document.getElementById('warn');
+  const cap = document.getElementById('cap');
+
+  function update() {
+    const w = parseFloat(width.value);
+    widthOut.textContent = w.toFixed(1) + ' mm';
+    spine.style.setProperty('--w', w + 'mm');
+
+    // Option C text scales with the spine width, but stays inside it with margin
+    spine.style.setProperty('--tfs', (w * 0.72).toFixed(2) + 'mm');
+    spine.style.setProperty('--efs', (w * 0.42).toFixed(2) + 'mm');
+
+    const z = parseFloat(zoom.value);
+    zoomOut.textContent = z.toFixed(1) + 'x';
+    spineBox.style.transform = 'scale(' + z + ')';
+    spineBox.style.transformOrigin = 'top center';
+    spineBox.style.height = (250 * z * 3.78) + 'px';
+    spineBox.style.width = (w * z * 3.78) + 'px';
+
+    const opt = option.value;
+    optC.classList.toggle('hidden', opt !== 'c');
+    optA.classList.toggle('hidden', opt !== 'a');
+    optB.classList.toggle('hidden', opt !== 'b');
+    spine.style.display = opt === 'none' ? 'none' : 'flex';
+
+    cap.textContent = opt === 'c' ? 'Option C: title at top, Boudoir // 2026 at bottom'
+                    : opt === 'a' ? 'Option A: S.O.P. (large)'
+                    : opt === 'b' ? 'Option B: Standard Operating Procedures (small)'
+                    : 'No spine text';
+
+    const msgs = [];
+    if (opt === 'a' && w < 15) msgs.push('S.O.P. (large) needs a spine of about 15 mm or more.');
+    if (opt === 'b' && w < 6) msgs.push('Option B needs a spine of about 6 mm or more.');
+    if (opt === 'c' && w < 5) msgs.push('Option C needs a spine of about 5 mm or more.');
+    warn.textContent = msgs.join(' ');
+  }
+
+  width.addEventListener('input', update);
+  option.addEventListener('change', update);
+  zoom.addEventListener('input', update);
+  update();
+</script>
+</body>
+</html>
