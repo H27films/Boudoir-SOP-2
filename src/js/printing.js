@@ -17,10 +17,10 @@
       images: [
         { file: 'binding-types-covers.jpeg', caption: 'Four binding types: covers' },
         { file: 'binding-types-open.jpeg', caption: 'Four binding types: open' },
-        { file: 'binding-softcover.jpeg', caption: 'Softcover, perfect bound' },
+        { file: 'binding-softcover.jpeg', caption: 'Spiral-bound, silver wire-O', wide: true },
+        { file: 'binding-size-comparison.jpeg', caption: 'Size comparison', wide: true },
         { file: 'binding-spiral-brass.jpeg', caption: 'Spiral-bound, brass wire-O' },
-        { file: 'binding-spiral-silver.jpeg', caption: 'Spiral-bound, silver wire-O' },
-        { file: 'binding-size-comparison.jpeg', caption: 'Size comparison' }
+        { file: 'binding-spiral-silver.jpeg', caption: 'Softcover, perfect bound' }
       ]
     }
   };
@@ -55,8 +55,24 @@
     document.body.appendChild(panel);
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && panel && panel.classList.contains('is-open')) closePanel();
+      if (e.key !== 'Escape' || !panel || !panel.classList.contains('is-open')) return;
+      var zoom = panel.querySelector('.printing-zoom');
+      if (zoom) zoom.remove(); else closePanel();
     });
+  }
+
+  function enlarge(source) {
+    var box = document.createElement('button');
+    box.type = 'button';
+    box.className = 'printing-zoom';
+    box.setAttribute('aria-label', 'Close enlarged picture');
+    var img = document.createElement('img');
+    img.src = source.src;
+    img.alt = source.alt;
+    box.appendChild(img);
+    box.addEventListener('click', function () { box.remove(); source.focus(); });
+    panel.appendChild(box);
+    box.focus();
   }
 
   function openView(key) {
@@ -80,6 +96,7 @@
     if (view.images) {
       var grid = document.createElement('div');
       grid.className = 'printing-grid';
+      var stack = null;
       view.images.forEach(function (item, i) {
         var fig = document.createElement('figure');
         fig.className = 'printing-fig';
@@ -94,9 +111,25 @@
         var cap = document.createElement('figcaption');
         cap.textContent = item.caption;
 
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.addEventListener('click', function () { enlarge(img); });
+        img.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enlarge(img); }
+        });
+
         fig.appendChild(img);
         fig.appendChild(cap);
-        grid.appendChild(fig);
+        if (item.wide) {
+          if (!stack) {
+            stack = document.createElement('div');
+            stack.className = 'printing-stack';
+            grid.appendChild(stack);
+          }
+          stack.appendChild(fig);
+        } else {
+          grid.appendChild(fig);
+        }
       });
       body.appendChild(grid);
     }
