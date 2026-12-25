@@ -1049,7 +1049,7 @@ body {
 
 /* ---------- Edition 01: Original Scrolling View (untouched page aesthetics) ---------- */
 .scroll-edition {
-  background: var(--desk);
+  background: var(--paper);
   padding: 64px 0 88px;
 }
 
