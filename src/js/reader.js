@@ -1020,7 +1020,7 @@
     let chapterNo = 0;
     // Each Contents group (About, Section 1, Section 2) is separated by a thin line
     scrollSection.querySelectorAll('.toc').forEach((group, groupIdx) => {
-      if (groupIdx > 0) {
+      if (group.classList.contains('chap') && groupIdx > 1) {
         const divider = document.createElement('li');
         divider.className = 'reader-menu__divider';
         divider.setAttribute('aria-hidden', 'true');
@@ -1032,7 +1032,7 @@
         const pg = parseInt(li.querySelector('.pg')?.textContent ?? '', 10);
         if (Number.isNaN(pg)) return;
         const thumbKey = rn || 'About';
-        const index = chapterNo++;
+        const index = rn ? chapterNo++ : -1;
 
         const item = document.createElement('li');
         const btn = document.createElement('button');
@@ -1072,7 +1072,7 @@
         const pgEl = document.createElement('span');
         pgEl.className = 'reader-menu__pg';
         pgEl.textContent = String(pg).padStart(2, '0');
-        meta.append(ch, pgEl);
+        meta.append(...(index >= 0 ? [ch] : []), pgEl);
         textWrap.append(t, meta);
         btn.appendChild(textWrap);
 

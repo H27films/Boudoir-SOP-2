@@ -3490,3 +3490,6 @@ body.is-menu-open {
   box-shadow: inset -2px 0 5px rgba(30, 28, 24, 0.15);
 }
 
+/* Menu footer: lift the page count and links clear of the bottom edge */
+.reader-menu-overlay { padding-bottom: clamp(56px, 9vh, 96px); }
+@media (max-width: 640px) { .reader-menu-overlay { padding-bottom: 48px; } }
