@@ -5,7 +5,7 @@ Run from the repo root:   python3 scripts/build.py
 
 Order of assembly:
   src/components/head.html        (page head, styles)
-  src/chapters/*.html             (in filename order: 00, 01, 02, ...)
+  src/chapters/*.html             (in the ORDER list below)
   src/components/foot.html        (closing tags)
 
 Edit the chapter files in src/chapters/, then run this script.
@@ -19,9 +19,22 @@ SRC = ROOT / "src"
 head = (SRC / "components" / "head.html").read_text(encoding="utf-8")
 foot = (SRC / "components" / "foot.html").read_text(encoding="utf-8")
 
-chapter_files = sorted(
-    p for p in (SRC / "chapters").glob("*.html") if p.name[:2].isdigit()
-)
+ORDER = [
+    "00-front-matter.html",
+    "contents.html",
+    "00-about.html",
+    "section-1.html",
+    "01-employee-rules.html",
+    "02-front-desk.html",
+    "03-inventory-management.html",
+    "04-pos-cash-handling.html",
+    "section-2.html",
+    "05-therapist-standards.html",
+    "06-menu-services.html",
+    "07-back-cover.html",
+]
+
+chapter_files = [SRC / "chapters" / n for n in ORDER]
 
 parts = [head]
 for p in chapter_files:
