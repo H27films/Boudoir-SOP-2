@@ -952,9 +952,8 @@
     About: '../assets/illustrations/floor-plan-01-transparent.png',
     I: '../assets/illustrations/salon-main-area-watercolour-01-cutout.png',
     II: '../assets/illustrations/front-desk-watercolour-01-cutout.png',
-    III: '../assets/illustrations/menu-clear-writing-watercolour-01-cutout.png',
-    IV: '../assets/illustrations/inventory-management-watercolour-01-cutout.png',
-    V: '../assets/illustrations/cash-management-watercolour-01-cutout.png',
+    III: '../assets/illustrations/inventory-management-watercolour-01-cutout.png',
+    IV: '../assets/illustrations/cash-management-watercolour-01-cutout.png',
     VI: '../assets/illustrations/menu-8-new.jpeg',
   };
 
