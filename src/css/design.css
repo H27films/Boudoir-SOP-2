@@ -75,3 +75,6 @@ body{background:var(--desk);color:var(--ink);font-family:var(--fb);padding:28px 
 
 /* Contents spread: sketch fills the right-hand page */
 .spread:has(.contents) .photo-page > img:first-child { height: 150mm; object-fit: cover; object-position: 50% 50%; }
+
+/* Contents spread: sketch sized down, anchored left so the left curtain stays visible */
+.spread:has(.contents) .photo-page > img:first-child { height: 118mm; object-fit: cover; object-position: 0% 50%; }
