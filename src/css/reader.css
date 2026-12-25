@@ -3132,7 +3132,7 @@ body.is-menu-open {
   font-family: var(--fd);
   font-weight: 300;
   font-synthesis: none;
-  font-size: clamp(30px, 5.2vw, 66px);
+  font-size: clamp(20px, 2.5vw, 34px);
   line-height: 1.06;
   letter-spacing: -0.015em;
 }
@@ -3200,6 +3200,13 @@ body.is-menu-open {
 .reader-menu__item:focus-visible .reader-menu__meta {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+}
+
+.reader-menu__divider {
+  height: 0;
+  margin: clamp(6px, 1.2vh, 12px) 0 clamp(2px, 0.6vh, 6px);
+  border-top: 0.6pt solid var(--rule);
+  pointer-events: none;
 }
 
 .reader-menu-overlay__foot {

@@ -198,6 +198,15 @@
     document.body.classList.remove('printing-open');
   }
 
+  // Same text structure as the chapter items, so the hover animation matches
+  function menuItem(key, label) {
+    return '<button type="button" class="reader-menu__item printing-menu__item" data-printing-open="' + key + '" data-menu-dismiss>' +
+      '<span class="reader-menu__text"><span class="reader-menu__tt">' +
+      '<span class="reader-menu__tt-roman">' + label + '</span>' +
+      '<span class="reader-menu__tt-italic" aria-hidden="true">' + label + '</span>' +
+      '</span></span></button>';
+  }
+
   function injectMenu() {
     var main = document.querySelector('.reader-menu-overlay__main');
     if (!main || main.querySelector('[data-printing-section]')) return;
@@ -208,8 +217,8 @@
     section.innerHTML =
       '<p class="reader-menu__label">Printing</p>' +
       '<div class="printing-menu__links">' +
-      '<button type="button" class="reader-menu__item printing-menu__item" data-printing-open="export" data-menu-dismiss>Export</button>' +
-      '<button type="button" class="reader-menu__item printing-menu__item" data-printing-open="binding" data-menu-dismiss>Binding</button>' +
+      menuItem('export', 'Export') +
+      menuItem('binding', 'Binding') +
       '</div>';
     main.appendChild(section);
   }

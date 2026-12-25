@@ -947,12 +947,15 @@
   const menuList = menuOverlay?.querySelector('[data-chapter-list]');
   let lastMenuTrigger = menuToggle || null;
 
+  // Each thumbnail is the chapter's own intro page image
   const chapterThumbs = {
+    About: '../assets/illustrations/floor-plan-01-transparent.png',
     I: '../assets/illustrations/salon-main-area-watercolour-01-cutout.png',
     II: '../assets/illustrations/front-desk-watercolour-01-cutout.png',
     III: '../assets/illustrations/menu-clear-writing-watercolour-01-cutout.png',
     IV: '../assets/illustrations/inventory-management-watercolour-01-cutout.png',
     V: '../assets/illustrations/cash-management-watercolour-01-cutout.png',
+    VI: '../assets/illustrations/menu-8-new.jpeg',
   };
 
   function setChapterMenu(open) {
@@ -1015,57 +1018,69 @@
   function buildChapterMenu() {
     if (!menuList || !scrollSection) return;
     menuList.innerHTML = '';
-    scrollSection.querySelectorAll('.toc li').forEach((li, index) => {
-      const rn = li.querySelector('.rn')?.textContent.trim() ?? '';
-      const tt = li.querySelector('.tt')?.textContent.trim() ?? '';
-      const pg = parseInt(li.querySelector('.pg')?.textContent ?? '', 10);
-      if (Number.isNaN(pg)) return;
-
-      const item = document.createElement('li');
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'reader-menu__item';
-
-      const thumbSrc = chapterThumbs[rn];
-      if (thumbSrc) {
-        const thumb = document.createElement('span');
-        thumb.className = 'reader-menu__thumb';
-        thumb.setAttribute('aria-hidden', 'true');
-        const img = document.createElement('img');
-        img.src = thumbSrc;
-        img.alt = '';
-        img.loading = 'lazy';
-        thumb.appendChild(img);
-        btn.appendChild(thumb);
+    let chapterNo = 0;
+    // Each Contents group (About, Section 1, Section 2) is separated by a thin line
+    scrollSection.querySelectorAll('.toc').forEach((group, groupIdx) => {
+      if (groupIdx > 0) {
+        const divider = document.createElement('li');
+        divider.className = 'reader-menu__divider';
+        divider.setAttribute('aria-hidden', 'true');
+        menuList.appendChild(divider);
       }
+      group.querySelectorAll('li').forEach((li) => {
+        const rn = li.querySelector('.rn')?.textContent.trim() ?? '';
+        const tt = li.querySelector('.tt')?.textContent.trim() ?? '';
+        const pg = parseInt(li.querySelector('.pg')?.textContent ?? '', 10);
+        if (Number.isNaN(pg)) return;
+        const thumbKey = rn || 'About';
+        const index = chapterNo++;
 
-      const textWrap = document.createElement('span');
-      textWrap.className = 'reader-menu__text';
-      const t = document.createElement('span');
-      t.className = 'reader-menu__tt';
-      const tRoman = document.createElement('span');
-      tRoman.className = 'reader-menu__tt-roman';
-      tRoman.textContent = tt;
-      const tItalic = document.createElement('span');
-      tItalic.className = 'reader-menu__tt-italic';
-      tItalic.setAttribute('aria-hidden', 'true');
-      tItalic.textContent = tt;
-      t.append(tRoman, tItalic);
-      const meta = document.createElement('span');
-      meta.className = 'reader-menu__meta';
-      const ch = document.createElement('span');
-      ch.className = 'reader-menu__ch';
-      ch.textContent = `Chapter ${index + 1}`;
-      const pgEl = document.createElement('span');
-      pgEl.className = 'reader-menu__pg';
-      pgEl.textContent = String(pg).padStart(2, '0');
-      meta.append(ch, pgEl);
-      textWrap.append(t, meta);
-      btn.appendChild(textWrap);
+        const item = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'reader-menu__item';
 
-      btn.addEventListener('click', () => goToChapter(pg));
-      item.appendChild(btn);
-      menuList.appendChild(item);
+        const thumbSrc = chapterThumbs[thumbKey];
+        if (thumbSrc) {
+          const thumb = document.createElement('span');
+          thumb.className = 'reader-menu__thumb';
+          thumb.setAttribute('aria-hidden', 'true');
+          const img = document.createElement('img');
+          img.src = thumbSrc;
+          img.alt = '';
+          img.loading = 'lazy';
+          thumb.appendChild(img);
+          btn.appendChild(thumb);
+        }
+
+        const textWrap = document.createElement('span');
+        textWrap.className = 'reader-menu__text';
+        const t = document.createElement('span');
+        t.className = 'reader-menu__tt';
+        const tRoman = document.createElement('span');
+        tRoman.className = 'reader-menu__tt-roman';
+        tRoman.textContent = tt;
+        const tItalic = document.createElement('span');
+        tItalic.className = 'reader-menu__tt-italic';
+        tItalic.setAttribute('aria-hidden', 'true');
+        tItalic.textContent = tt;
+        t.append(tRoman, tItalic);
+        const meta = document.createElement('span');
+        meta.className = 'reader-menu__meta';
+        const ch = document.createElement('span');
+        ch.className = 'reader-menu__ch';
+        ch.textContent = `Chapter ${index + 1}`;
+        const pgEl = document.createElement('span');
+        pgEl.className = 'reader-menu__pg';
+        pgEl.textContent = String(pg).padStart(2, '0');
+        meta.append(ch, pgEl);
+        textWrap.append(t, meta);
+        btn.appendChild(textWrap);
+
+        btn.addEventListener('click', () => goToChapter(pg));
+        item.appendChild(btn);
+        menuList.appendChild(item);
+      });
     });
   }
 

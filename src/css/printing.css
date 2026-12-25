@@ -124,6 +124,10 @@ body.printing-open {
   letter-spacing: -0.015em;
 }
 
+/* Printing items: same hover as chapter items (text slides right, roman switches to italic) */
+.printing-menu__item .reader-menu__tt { font-size: inherit; line-height: inherit; letter-spacing: inherit; }
+.printing-menu__links:has(.reader-menu__item:hover) .reader-menu__item:not(:hover) { color: rgba(34, 33, 31, 0.38); }
+
 /* Top bar (BOUDOIR and close): shift down visually, without moving the content below */
 .reader-menu-overlay__top {
   transform: translateY(14px);
