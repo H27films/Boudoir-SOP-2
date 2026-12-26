@@ -207,6 +207,106 @@
       '</span></span></button>';
   }
 
+  // Investor Relations: opens the password-protected booklet
+  function investorItem() {
+    return '<button type="button" class="reader-menu__item printing-menu__item" data-investor-open data-menu-dismiss>' +
+      '<span class="reader-menu__text"><span class="reader-menu__tt">' +
+      '<span class="reader-menu__tt-roman">Investor Relations</span>' +
+      '<span class="reader-menu__tt-italic" aria-hidden="true">Investor Relations</span>' +
+      '</span></span></button>';
+  }
+
+  var gate = null;
+
+  function hexToBytes(h) {
+    var a = new Uint8Array(h.length / 2);
+    for (var i = 0; i < a.length; i++) a[i] = parseInt(h.substr(i * 2, 2), 16);
+    return a;
+  }
+
+  function b64ToBytes(s) {
+    var bin = atob(s);
+    var a = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+    return a;
+  }
+
+  function loadLockedBooklet(done) {
+    if (window.INVESTOR_LOCKED) { done(null); return; }
+    var script = document.createElement('script');
+    script.src = '../booklet/investor-locked.js';
+    script.onload = function () { done(window.INVESTOR_LOCKED ? null : new Error('missing')); };
+    script.onerror = function () { done(new Error('missing')); };
+    document.head.appendChild(script);
+  }
+
+  function decryptBooklet(password) {
+    var p = window.INVESTOR_LOCKED;
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey'])
+      .then(function (k) {
+        return crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: hexToBytes(p.s), iterations: p.n, hash: 'SHA-256' },
+          k, { name: 'AES-CBC', length: 256 }, false, ['decrypt']);
+      })
+      .then(function (key) {
+        return crypto.subtle.decrypt({ name: 'AES-CBC', iv: hexToBytes(p.i) }, key, b64ToBytes(p.d));
+      })
+      .then(function (buf) { return new TextDecoder().decode(buf); });
+  }
+
+  function closeGate() {
+    if (gate) { gate.remove(); gate = null; }
+  }
+
+  function openGate() {
+    if (gate) return;
+    gate = document.createElement('div');
+    gate.className = 'inv-gate';
+    gate.innerHTML =
+      '<form class="inv-gate__box" novalidate>' +
+      '<p class="inv-gate__title">Investor Relations</p>' +
+      '<p class="inv-gate__text">Enter the password to open the booklet.</p>' +
+      '<input class="inv-gate__input" type="password" autocomplete="off" aria-label="Password">' +
+      '<p class="inv-gate__error" aria-live="polite"></p>' +
+      '<div class="inv-gate__actions"><button type="button" class="inv-gate__cancel">Cancel</button>' +
+      '<button type="submit" class="inv-gate__ok">Open</button></div>' +
+      '</form>';
+    document.body.appendChild(gate);
+
+    var form = gate.querySelector('form');
+    var input = gate.querySelector('input');
+    var error = gate.querySelector('.inv-gate__error');
+    input.focus();
+
+    gate.querySelector('.inv-gate__cancel').addEventListener('click', closeGate);
+    gate.addEventListener('click', function (e) { if (e.target === gate) closeGate(); });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var password = input.value;
+      error.textContent = '';
+      // Open the tab now, while the click is still a user gesture, so pop-up blockers allow it
+      var win = window.open('', '_blank');
+      loadLockedBooklet(function (loadError) {
+        if (loadError) {
+          if (win) win.close();
+          error.textContent = 'The booklet could not be loaded.';
+          return;
+        }
+        decryptBooklet(password).then(function (html) {
+          var url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+          if (win) { win.location.href = url; } else { window.location.href = url; }
+          closeGate();
+        }, function () {
+          if (win) win.close();
+          error.textContent = 'Incorrect password. Please try again.';
+          input.select();
+        });
+      });
+    });
+  }
+
   function injectMenu() {
     var main = document.querySelector('.reader-menu-overlay__main');
     if (!main || main.querySelector('[data-printing-section]')) return;
@@ -215,15 +315,18 @@
     section.className = 'printing-menu';
     section.setAttribute('data-printing-section', '');
     section.innerHTML =
-      '<p class="reader-menu__label">Printing</p>' +
+      '<p class="reader-menu__label">Documents</p>' +
       '<div class="printing-menu__links">' +
       menuItem('export', 'Export') +
       menuItem('binding', 'Binding') +
+      investorItem() +
       '</div>';
     main.appendChild(section);
   }
 
   document.addEventListener('click', function (e) {
+    var investor = e.target.closest ? e.target.closest('[data-investor-open]') : null;
+    if (investor) { e.preventDefault(); openGate(); return; }
     var target = e.target.closest ? e.target.closest('[data-printing-open]') : null;
     if (!target) return;
     e.preventDefault();

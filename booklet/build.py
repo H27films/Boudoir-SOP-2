@@ -1,26 +1,30 @@
-"""Builds booklet/index.html from the chapter files in booklet/chapters/.
+"""Builds the Investor Relations booklet from the chapter files in booklet/chapters/.
 
-Run from anywhere:   python3 booklet/build.py
-Edit the chapter files, then run this to refresh index.html.
-Page numbers are added automatically, starting at 2 (the cover is page 1).
+  python3 booklet/build.py                       -> writes booklet/preview.html (local preview, not encrypted)
+  BOOKLET_PASSWORD=yourpassword python3 booklet/build.py
+                                                  -> also writes booklet/investor-locked.js (encrypted)
+
+The website only loads investor-locked.js. The password is never stored in the repo.
 """
+import hashlib
+import base64
+import os
 import pathlib
 import re
+import subprocess
+import json
+import sys
 
+ITERATIONS = 310000
 root = pathlib.Path(__file__).resolve().parent
 chapters = sorted((root / "chapters").glob("*.html"))
 
-body = "\n".join(
-    f"<!-- {f.name} -->\n" + f.read_text(encoding="utf-8") for f in chapters
-)
+body = "\n".join(f"<!-- {f.name} -->\n" + f.read_text(encoding="utf-8") for f in chapters)
 
 FOLIO = re.compile(r'<span class="folio"(?: data-title="[^"]*")?></span>')
-
-# 1. Every page ends with a folio placeholder. Number them in document order, starting at 2.
 folio_positions = [m.start() for m in FOLIO.finditer(body)]
 page_number = {pos: i + 2 for i, pos in enumerate(folio_positions)}
 
-# 2. A data-title anywhere on a page records that page's number (the next folio after it).
 refs = {}
 for m in re.finditer(r'data-title="([^"]*)"', body):
     following = [fp for fp in folio_positions if fp >= m.start()]
@@ -30,14 +34,13 @@ for m in re.finditer(r'data-title="([^"]*)"', body):
 sequence = iter(range(2, 10000))
 body = FOLIO.sub(lambda _m: f'<span class="folio">{next(sequence):02d}</span>', body)
 
-# 3. Contents lists: <span class="pg" data-ref="Title"></span> gets that page's number.
 def fill_ref(match):
     before, title, after = match.group(1), match.group(2), match.group(3)
-    number = f'{refs[title]:02d}' if title in refs else '--'
+    number = f"{refs[title]:02d}" if title in refs else "--"
     return f'<span class="pg"{before}{after}>{number}</span>'
 
 body = re.sub(r'<span class="pg"([^>]*?) data-ref="([^"]*)"([^>]*)></span>', fill_ref, body)
-numbered = len(folio_positions)
+unresolved = [t for t in re.findall(r'data-ref="([^"]*)"', body) if t not in refs]
 
 template = """<!DOCTYPE html>
 <html lang="en">
@@ -54,8 +57,24 @@ template = """<!DOCTYPE html>
 </body>
 </html>
 """
+html = template.replace("{BODY}", body)
+(root / "preview.html").write_text(html, encoding="utf-8")
 
-(root / "index.html").write_text(template.replace("{BODY}", body), encoding="utf-8")
-print(f"Built index.html from {len(chapters)} files, {numbered} numbered pages.")
-unresolved = [t for t in re.findall(r'data-ref="([^"]*)"', body) if t not in refs]
+password = os.environ.get("BOOKLET_PASSWORD", "")
+if password:
+    salt = os.urandom(16)
+    iv = os.urandom(16)
+    key = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, ITERATIONS, dklen=32)
+    cipher = subprocess.run(
+        ["openssl", "enc", "-aes-256-cbc", "-nosalt", "-K", key.hex(), "-iv", iv.hex()],
+        input=html.encode("utf-8"), capture_output=True, check=True,
+    ).stdout
+    payload = {"s": salt.hex(), "i": iv.hex(), "n": ITERATIONS, "d": base64.b64encode(cipher).decode("ascii")}
+    (root / "investor-locked.js").write_text(
+        "window.INVESTOR_LOCKED = " + json.dumps(payload) + ";\n", encoding="utf-8")
+    print("Encrypted booklet written to investor-locked.js")
+else:
+    print("No BOOKLET_PASSWORD set: skipped investor-locked.js (preview.html is written)")
+
+print(f"Built from {len(chapters)} files, {len(folio_positions)} numbered pages.")
 print("Contents references unresolved:", unresolved or "none")

@@ -192,3 +192,16 @@ body.printing-open {
   .printing-grid { grid-template-columns: 1fr; }
   .printing-stack .printing-fig img { flex: none; height: auto; }
 }
+
+/* Documents group: smaller items so Export, Binding and Investor Relations fit */
+.printing-menu__item { font-size: clamp(16px, 1.9vw, 24px) !important; }
+
+/* Investor Relations password window */
+.inv-gate { position: fixed; inset: 0; z-index: 300; background: rgba(34, 33, 31, .45); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.inv-gate__box { background: var(--paper); width: min(340px, 90vw); padding: 28px 30px; box-shadow: 0 18px 40px rgba(34, 33, 31, .2); font-family: var(--fu); color: var(--ink); margin: 0; }
+.inv-gate__title { font-family: var(--fd); font-size: 24pt; font-weight: 300; margin: 0 0 4px; letter-spacing: .02em; }
+.inv-gate__text { font-family: var(--fb); font-style: italic; font-size: 11pt; color: var(--muted); margin: 0 0 16px; }
+.inv-gate__input { width: 100%; box-sizing: border-box; border: 0; border-bottom: .6pt solid var(--ink); background: transparent; font-family: var(--fu); font-size: 14px; padding: 8px 0; outline: none; color: var(--ink); }
+.inv-gate__error { font-family: var(--fu); font-size: 11px; color: #8a3b2e; min-height: 18px; margin: 8px 0 0; }
+.inv-gate__actions { display: flex; justify-content: space-between; margin-top: 16px; }
+.inv-gate__actions button { background: none; border: 0; font-family: var(--fu); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); cursor: pointer; padding: 6px 0; }
