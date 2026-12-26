@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boudoir · Investor Booklet (rough layout)</title>
+<link rel="stylesheet" href="../src/css/design.css">
+<style>
+  /* Booklet: A4 portrait pages, shown as two-page spreads on screen */
+  body { padding: 28px 0 60px; }
+
+  .booklet .spread { margin: 0 auto 36px; }
+  .booklet .page {
+    width: 210mm;
+    height: 297mm;
+    flex: 0 0 210mm;
+    padding: 24mm 22mm 22mm 37mm; /* extra 15mm on the left for the wire-O binding */
+    display: flex;
+    flex-direction: column;
+  }
+  .booklet .spread .page:first-child { border-right: .6pt solid rgba(200,196,188,.5); }
+  .booklet .cover-spread { width: max-content; margin: 0 auto 36px; box-shadow: 0 18px 40px rgba(34,33,31,.12); background: var(--paper); }
+
+  .booklet .cover-page { align-items: center; justify-content: center; text-align: center; padding: 22mm; }
+  .booklet .cover-page .mast { font-family: var(--fd); font-weight: 300; font-size: 13pt; letter-spacing: .42em; text-transform: uppercase; margin-bottom: 10mm; }
+  .booklet .cover-page h1 { font-family: var(--fd); font-weight: 300; font-size: 44pt; line-height: 1; letter-spacing: .04em; }
+  .booklet .cover-page .sub { font-family: var(--fb); font-style: italic; font-size: 11pt; color: var(--muted); margin: 5mm 0 12mm; }
+  .booklet .cover-page .art { width: 120mm; height: 120mm; margin-top: 10mm; border: .6pt dashed var(--rule); display: grid; place-items: center; font-family: var(--fu); font-size: 7pt; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+
+  .booklet .chapter { font-family: var(--fu); font-size: 6.5pt; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .booklet h2.head { font-family: var(--fd); font-weight: 300; font-size: 30pt; line-height: 1.05; letter-spacing: .02em; margin: 6mm 0 6mm; }
+  .booklet .lead { font-family: var(--fb); font-size: 11pt; line-height: 1.5; color: var(--ink); margin-bottom: 8mm; }
+  .booklet .todo { font-family: var(--fb); font-size: 9.5pt; line-height: 1.5; color: var(--muted); font-style: italic; }
+  .booklet .todo p { margin-bottom: 3mm; }
+
+  .booklet .slot { margin-top: 8mm; border-top: .6pt solid var(--rule); padding-top: 3mm; }
+  .booklet .slot-label { font-family: var(--fu); font-size: 6.5pt; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 2mm; }
+  .booklet .slot-body { font-family: var(--fb); font-size: 9.5pt; color: var(--muted); font-style: italic; }
+  .booklet .chart-slot { height: 62mm; display: grid; place-items: center; border-bottom: .6pt solid var(--rule); font-family: var(--fu); font-size: 6.5pt; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 6mm; }
+
+  .booklet .spread .folio { position: absolute; bottom: 10mm; }
+  .booklet .spread .folio.left { left: 22mm; right: auto; text-align: left; }
+  .booklet .spread .folio.right { right: 22mm; left: auto; text-align: right; }
+
+  .booklet .draft-note { text-align: center; font-family: var(--fu); font-size: 7pt; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin: 0 0 22px; }
+
+  @media print {
+    @page { size: A4 portrait; margin: 0; }
+    body { background: #fff; padding: 0; }
+    .draft-note { display: none; }
+    .booklet .spread, .booklet .cover-spread { display: block; width: auto; margin: 0; box-shadow: none; background: #fff; }
+    .booklet .page { break-after: page; page-break-after: always; border: 0 !important; width: 210mm; height: 297mm; flex: none; }
+    .booklet .page:last-child { break-after: auto; }
+    .booklet .folio.left, .booklet .folio.right { position: absolute; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body class="booklet">
+
+<p class="draft-note">Rough layout · content to come · A4 portrait pages, spreads shown side by side</p>
+
+<!-- COVER (single page) -->
+<section class="cover-spread">
+  <div class="page cover-page">
+    <div class="mast">Boudoir</div>
+    <h1>Investor Booklet</h1>
+    <p class="sub">Company overview · 2026</p>
+    <div class="art">Cover image to come</div>
+    <p class="sub" style="margin-top:10mm">Confidential</p>
+  </div>
+</section>
+
+<!-- SPREAD 1 · Chapter 1: Cover, at a glance, and the business -->
+<section class="spread">
+  <div class="page">
+    <div class="chapter">Chapter 1 · At a glance</div>
+    <h2 class="head">What the business is</h2>
+    <p class="lead">One or two sentences: what Boudoir does, who it serves, and why it is attractive to an investor.</p>
+    <div class="todo"><p>Key figures to add: years trading, number of clients, locations, team size, revenue for the latest year.</p></div>
+    <div class="slot"><div class="slot-label">Key figures</div><div class="slot-body">Four large serif numbers with a one-line label each</div></div>
+    <div class="folio left">2</div>
+  </div>
+  <div class="page">
+    <div class="chapter">Chapter 1 · The business</div>
+    <h2 class="head">History and premises</h2>
+    <div class="todo"><p>History of the business, the premises, and the service model.</p></div>
+    <div class="slot"><div class="slot-label">Premises</div><div class="slot-body">Photo to come (exterior or interior)</div></div>
+    <div class="slot"><div class="slot-label">Service model</div><div class="slot-body">How a client visit works, from booking to checkout</div></div>
+    <div class="folio right">3</div>
+  </div>
+</section>
+
+<!-- SPREAD 2 · Chapter 2: Market and opportunity -->
+<section class="spread">
+  <div class="page">
+    <div class="chapter">Chapter 2 · Market and position</div>
+    <h2 class="head">The local market</h2>
+    <div class="todo"><p>Local demand, the competition, and where Boudoir sits in it.</p></div>
+    <div class="slot"><div class="slot-label">Competitors</div><div class="slot-body">Short table: name, area, positioning</div></div>
+    <div class="folio left">4</div>
+  </div>
+  <div class="page">
+    <div class="chapter">Chapter 2 · The opportunity</div>
+    <h2 class="head">What is for sale or sought</h2>
+    <div class="todo"><p>The structure of the sale, what the buyer receives, and the reason for the sale.</p></div>
+    <div class="slot"><div class="slot-label">Terms</div><div class="slot-body">Summary only. Full terms are confirmed with your solicitor.</div></div>
+    <div class="folio right">5</div>
+  </div>
+</section>
+
+<!-- SPREAD 3 · Chapter 3: Operations (includes team) -->
+<section class="spread">
+  <div class="page">
+    <div class="chapter">Chapter 3 · Operations</div>
+    <h2 class="head">How the business runs</h2>
+    <div class="todo"><p>Staffing, the service menu and pricing, inventory and suppliers, point-of-sale and cash handling, quality standards.</p></div>
+    <div class="slot"><div class="slot-label">Service menu</div><div class="slot-body">Menu and pricing, summarised for an outside reader</div></div>
+    <div class="folio left">6</div>
+  </div>
+  <div class="page">
+    <div class="chapter">Chapter 3 · Operations continued</div>
+    <h2 class="head">Team and standards</h2>
+    <div class="todo"><p>The people who run the business, their roles, and how much it depends on them. Then inventory, cash handling, and quality checks.</p></div>
+    <div class="slot"><div class="slot-label">Team</div><div class="slot-body">Roles only, no individual pay or personal details</div></div>
+    <div class="slot"><div class="slot-label">Suppliers and cash</div><div class="slot-body">Summary of the supplier process and cash-handling controls</div></div>
+    <div class="folio right">7</div>
+  </div>
+</section>
+
+<!-- SPREAD 4 · Chapter 4: Financials and growth -->
+<section class="spread">
+  <div class="page">
+    <div class="chapter">Chapter 4 · Financials</div>
+    <h2 class="head">Three-year summary</h2>
+    <div class="todo"><p>Revenue, gross margin, operating costs, and profit for the last three years.</p></div>
+    <div class="chart-slot">Headline chart: three-year revenue and profit</div>
+    <div class="folio left">8</div>
+  </div>
+  <div class="page">
+    <div class="chapter">Chapter 4 · Financials detail</div>
+    <h2 class="head">Trends and assumptions</h2>
+    <div class="todo"><p>Monthly or quarterly trends, the client and visit numbers behind revenue, and the assumptions behind any forecast.</p></div>
+    <div class="chart-slot">Trend chart: monthly revenue and visits</div>
+    <div class="folio right">9</div>
+  </div>
+</section>
+
+<!-- SPREAD 5 · Chapter 4: Growth and Chapter 5: Risks -->
+<section class="spread">
+  <div class="page">
+    <div class="chapter">Chapter 4 · Growth</div>
+    <h2 class="head">What a new owner would unlock</h2>
+    <div class="todo"><p>Opportunities such as new services, a second site, or online booking, and what capital would make possible.</p></div>
+    <div class="folio left">10</div>
+  </div>
+  <div class="page">
+    <div class="chapter">Chapter 5 · Risks and mitigations</div>
+    <h2 class="head">What could go wrong</h2>
+    <div class="todo"><p>Each risk stated plainly, with what is being done about it: competition, staff retention, seasonality, lease terms, regulation.</p></div>
+    <div class="slot"><div class="slot-label">Risk one</div><div class="slot-body">Risk, then mitigation</div></div>
+    <div class="folio right">11</div>
+  </div>
+</section>
+
+<!-- SPREAD 6 · Appendices -->
+<section class="spread">
+  <div class="page">
+    <div class="chapter">Appendices</div>
+    <h2 class="head">Contents of the appendices</h2>
+    <div class="todo"><p>Full service menu, policies, supplier list, lease summary, and the full financial statements.</p></div>
+    <div class="folio left">12</div>
+  </div>
+  <div class="page">
+    <div class="chapter">Appendix A · Full service menu</div>
+    <h2 class="head">Service menu and pricing</h2>
+    <div class="todo"><p>The complete list of services and prices, as shown in the S.O.P.</p></div>
+    <div class="folio right">13</div>
+  </div>
+</section>
+
+<!-- BACK COVER (single page) -->
+<section class="cover-spread">
+  <div class="page cover-page">
+    <div class="mast">Boudoir</div>
+    <p class="sub">Contact details to come</p>
+    <p class="sub" style="margin-top:6mm">Confidential · Numbered copy</p>
+  </div>
+</section>
+
+</body>
+</html>
