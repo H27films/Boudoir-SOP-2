@@ -14,14 +14,30 @@ body = "\n".join(
     f"<!-- {f.name} -->\n" + f.read_text(encoding="utf-8") for f in chapters
 )
 
-counter = [2]
+FOLIO = re.compile(r'<span class="folio"(?: data-title="[^"]*")?></span>')
 
-def number(_match):
-    value = counter[0]
-    counter[0] += 1
-    return f'<span class="folio">{value:02d}</span>'
+# 1. Every page ends with a folio placeholder. Number them in document order, starting at 2.
+folio_positions = [m.start() for m in FOLIO.finditer(body)]
+page_number = {pos: i + 2 for i, pos in enumerate(folio_positions)}
 
-body = re.sub(r'<span class="folio"></span>', number, body)
+# 2. A data-title anywhere on a page records that page's number (the next folio after it).
+refs = {}
+for m in re.finditer(r'data-title="([^"]*)"', body):
+    following = [fp for fp in folio_positions if fp >= m.start()]
+    if following:
+        refs[m.group(1)] = page_number[following[0]]
+
+sequence = iter(range(2, 10000))
+body = FOLIO.sub(lambda _m: f'<span class="folio">{next(sequence):02d}</span>', body)
+
+# 3. Contents lists: <span class="pg" data-ref="Title"></span> gets that page's number.
+def fill_ref(match):
+    before, title, after = match.group(1), match.group(2), match.group(3)
+    number = f'{refs[title]:02d}' if title in refs else '--'
+    return f'<span class="pg"{before}{after}>{number}</span>'
+
+body = re.sub(r'<span class="pg"([^>]*?) data-ref="([^"]*)"([^>]*)></span>', fill_ref, body)
+numbered = len(folio_positions)
 
 template = """<!DOCTYPE html>
 <html lang="en">
@@ -40,4 +56,6 @@ template = """<!DOCTYPE html>
 """
 
 (root / "index.html").write_text(template.replace("{BODY}", body), encoding="utf-8")
-print(f"Built index.html from {len(chapters)} chapters, {counter[0] - 2} numbered pages.")
+print(f"Built index.html from {len(chapters)} files, {numbered} numbered pages.")
+unresolved = [t for t in re.findall(r'data-ref="([^"]*)"', body) if t not in refs]
+print("Contents references unresolved:", unresolved or "none")
