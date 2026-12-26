@@ -116,3 +116,11 @@ body { padding: 28px 0 60px; }
 .booklet table.fin td:first-child { text-align: left; }
 .booklet table.fin tr.total td { font-family: var(--fd); font-size: 12pt; }
 .booklet table.fin td.tbc { font-family: var(--fb); font-style: italic; color: var(--muted); font-size: 9pt; }
+
+/* Back cover: left-aligned, as in the S.O.P. */
+.booklet .back-page { align-items: stretch; justify-content: flex-start; text-align: left; padding: 22mm; }
+.booklet .back-mid { position: absolute; left: 22mm; top: 50%; transform: translateY(-50%); width: 120mm; text-align: left; }
+.booklet .back-rule { width: 100%; border: 0; border-top: .5pt solid var(--ink); margin: 0 0 6mm 0; }
+.booklet .back-title { font-family: var(--fd); font-weight: 300; font-size: 30pt; line-height: 1.05; letter-spacing: .03em; margin: 0 0 6mm 0; text-align: left; }
+.booklet .back-line { font-family: var(--fb); font-size: 9pt; line-height: 1.5; color: var(--ink); opacity: .75; margin: 0; white-space: nowrap; }
+.booklet .back-foot { position: absolute; left: 22mm; right: 22mm; bottom: 14mm; display: flex; justify-content: space-between; align-items: flex-end; }
