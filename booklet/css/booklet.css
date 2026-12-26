@@ -1,0 +1,81 @@
+/* Investor Relations booklet: A4 portrait pages, two per spread on screen */
+body { padding: 28px 0 60px; }
+
+.booklet .page {
+  width: 210mm;
+  height: 297mm;
+  flex: 0 0 210mm;
+  padding: 24mm 22mm 26mm 37mm; /* extra 15mm on the left for wire-O binding */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.booklet .spread { margin: 0 auto 36px; }
+.booklet .spread .page + .page { border-left: .6pt solid rgba(200, 196, 188, .5); }
+.booklet .single { margin: 0 auto 36px; width: max-content; box-shadow: 0 18px 40px rgba(34, 33, 31, .12); background: var(--paper); }
+.booklet .single .page { padding: 22mm; align-items: center; justify-content: center; text-align: center; }
+
+.booklet .cover-mast { font-family: var(--fd); font-weight: 300; font-size: 13pt; letter-spacing: .42em; text-transform: uppercase; margin-bottom: 8mm; }
+.booklet .cover-title { font-family: var(--fd); font-weight: 300; font-size: 46pt; line-height: 1; letter-spacing: .03em; }
+.booklet .cover-sub { font-family: var(--fb); font-style: italic; font-size: 11pt; color: var(--muted); margin: 5mm 0 9mm; }
+.booklet .cover-img { width: 140mm; height: 140mm; object-fit: cover; display: block; }
+.booklet .cover-foot { position: absolute; bottom: 14mm; left: 22mm; right: 22mm; display: flex; justify-content: space-between; }
+
+.booklet .ch-eyebrow { font-family: var(--fu); font-size: 6.5pt; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin: 0 0 4mm; }
+.booklet h2.head { font-family: var(--fd); font-weight: 300; font-size: 30pt; line-height: 1.05; letter-spacing: .02em; margin: 0 0 6mm; }
+.booklet h3.sub { font-family: var(--fu); font-size: 6.5pt; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin: 7mm 0 2.5mm; border-top: .6pt solid var(--rule); padding-top: 3mm; }
+.booklet .lead { font-family: var(--fb); font-size: 11.5pt; line-height: 1.5; margin-bottom: 4mm; }
+.booklet p.text { font-family: var(--fb); font-size: 10pt; line-height: 1.55; color: var(--ink); margin: 0 0 3mm; }
+.booklet .todo { font-family: var(--fb); font-size: 9.5pt; font-style: italic; color: var(--muted); line-height: 1.5; margin: 0 0 3mm; }
+.booklet .photo { width: 100%; height: 85mm; object-fit: cover; display: block; margin: 2mm 0 4mm; }
+.booklet .photo.tall { height: 110mm; }
+.booklet .photo-note { font-family: var(--fu); font-size: 6.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 1.5mm; }
+.booklet .slot { border: .6pt dashed var(--rule); height: 60mm; display: grid; place-items: center; font-family: var(--fu); font-size: 6.5pt; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin: 2mm 0 4mm; }
+.booklet .fig { display: flex; gap: 4mm; align-items: flex-start; }
+.booklet .fig .photo { width: 50%; }
+
+.booklet .fact-row { display: grid; grid-template-columns: 38mm 1fr; gap: 3mm; border-top: .6pt solid var(--rule); padding: 2.5mm 0; font-family: var(--fb); font-size: 10pt; }
+.booklet .fact-row:last-child { border-bottom: .6pt solid var(--rule); }
+.booklet .fact-row b { font-family: var(--fu); font-weight: 500; font-size: 6.5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding-top: .8mm; }
+
+.booklet table.menus { width: 100%; border-collapse: collapse; font-family: var(--fb); font-size: 9.5pt; }
+.booklet table.menus th { font-family: var(--fu); font-size: 6.5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 500; text-align: left; padding: 2mm 0; border-bottom: .6pt solid var(--rule); }
+.booklet table.menus td { padding: 2.2mm 0; border-bottom: .6pt solid var(--rule); vertical-align: top; }
+.booklet table.menus td.n { font-family: var(--fd); color: var(--muted); width: 12mm; }
+.booklet table.menus td.p { white-space: nowrap; text-align: right; font-family: var(--fu); font-size: 8.5pt; font-variant-numeric: tabular-nums; }
+.booklet table.menus tr.sec td { border-bottom: 0; padding-top: 5mm; font-family: var(--fu); font-size: 6.5pt; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+
+.booklet ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+.booklet ol.steps li { display: grid; grid-template-columns: 11mm 1fr; border-top: .6pt solid var(--rule); padding: 3mm 0; }
+.booklet ol.steps li:last-child { border-bottom: .6pt solid var(--rule); }
+.booklet ol.steps .num { font-family: var(--fd); font-size: 20pt; line-height: 1; color: var(--muted); }
+.booklet ol.steps .t { font-family: var(--fd); font-size: 14pt; margin-bottom: 1mm; }
+.booklet ol.steps .d { font-family: var(--fb); font-size: 9.5pt; line-height: 1.5; color: var(--ink); }
+.booklet ol.steps .m { font-family: var(--fu); font-size: 6.5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+
+.booklet .diagram { width: 100%; height: auto; display: block; margin: 2mm 0 5mm; }
+.booklet .note-box { font-family: var(--fb); font-style: italic; font-size: 10pt; line-height: 1.5; color: var(--muted); border-top: .6pt solid var(--rule); padding-top: 3mm; margin-top: 5mm; }
+
+.booklet .back-summary { font-family: var(--fb); font-size: 11pt; line-height: 1.6; max-width: 130mm; margin: 6mm auto 0; text-align: left; }
+.booklet .back-contact { font-family: var(--fu); font-size: 7pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); line-height: 2; margin-top: 10mm; }
+
+.booklet .draft-note { text-align: center; font-family: var(--fu); font-size: 7pt; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin: 0 0 22px; }
+
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  body { background: #fff; padding: 0; }
+  .draft-note { display: none; }
+  .booklet .spread, .booklet .single { display: block; width: auto; margin: 0; box-shadow: none; background: #fff; }
+  .booklet .page { break-after: page; page-break-after: always; border: 0 !important; width: 210mm; height: 297mm; flex: none; }
+  .booklet .single .page:last-child { break-after: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Key information and financial snapshot (chapter 1) */
+.booklet .tbc { font-family: var(--fb); font-style: italic; color: var(--muted); }
+.booklet .fig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm 6mm; margin-top: 4mm; }
+.booklet .fig-item { border-top: .6pt solid var(--rule); padding-top: 3mm; }
+.booklet .fig-label { font-family: var(--fu); font-size: 6.5pt; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.booklet .fig-value { font-family: var(--fd); font-weight: 300; font-size: 30pt; line-height: 1.05; margin-top: 2mm; }
+.booklet .fig-value.tbc { font-family: var(--fb); font-style: italic; font-size: 13pt; color: var(--muted); }
+.booklet .fig-sub { font-family: var(--fb); font-size: 9pt; line-height: 1.45; color: var(--muted); margin-top: 1.5mm; }
