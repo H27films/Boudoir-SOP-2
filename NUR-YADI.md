@@ -1,63 +1,48 @@
-# NUR-YADI.md — Future Nur Yadi S.O.P. publication
+# Nur Yadi S.O.P. 2026
 
-**Status:** Planning only — 30 December 2026. This is a future branch adaptation brief, not authorisation to modify the current Boudoir publication.
+**Status:** First assembled review draft — 30 December 2026. Not a final operational or print-approved edition.
 
-## 1. Objective
+## Edition and source
 
-Create a separate **Nur Yadi by Boudoir Sdn Bhd** edition, using the approved 114-page Boudoir S.O.P. booklet as the design and structural master. Retain the editorial design, typography, templates, chapter organisation, reader editions and print/export approach described in DESIGN.md and PRINT.md. Change only the content, branch branding and branch-specific visuals that need adapting. The eventual page count may differ.
+Nur Yadi by Soong Ai Ling is a branch of BOUDOIR SDN BHD, opened at Great Eastern Mall in 2014. The 122-page Nur Yadi edition preserves the Boudoir publication's A5 design base, shared CSS, typography, and reader modes. Its printed content and branch assets are separate.
 
-Do not overwrite the approved Boudoir publication, branch assets or existing source. Agree on a separate edition/project approach before implementation.
+- Open `src/nur-yadi.html` for Nur Yadi; `src/index.html` remains Boudoir. Both have a branch-switch link in the hero and chapter menu.
+- Edit Nur Yadi fragments in `src/chapters-nur-yadi/` and its wrapper in `src/components/nur-yadi-{head,foot}.html`.
+- Run `python3 scripts/build-nur-yadi.py` to assemble ONLY Nur Yadi using an explicit chapter order. Do not regenerate Boudoir with the legacy build scripts until their ordering is reconciled.
+- `src/js/reader-nur-yadi.js` is the branch-specific reader, sharing existing CSS and print controls.
+- The private Nur Yadi SOP and Training Manual remains the massage and outlet source reference; do not publish the original.
 
-## 2. Source material
+## Page structure
 
-The owner has provided a separate Nur Yadi SOP and training manual as the key reference. It is not included in this public repository. Obtain the owner-provided original through the private project materials before starting the adaptation.
-
-Use the source selectively, not as a complete replacement for the Boudoir manual. Extract the relevant company information and approved massage-service procedures; confirm details with the owner before incorporation. Do not copy all the source material, regulatory tables, private information or images into the publication or public repository.
-
-## 3. Company and branch identity
-
-The intended company title is **Nur Yadi by Boudoir Sdn Bhd** (as supplied by the owner). Verify the final legal name, cover masthead, outlet trading name, company registration, address, contact information and other company details against approved information.
-
-Update the front and back covers, About page and outlet profile, logo/badge, relevant headings and footers, and digital reader branding/title/metadata as required. Preserve the visual treatment.
-
-## 4. Menu & Services
-
-- Obtain the owner's current Nur Yadi menu and official treatment names, codes, prices, durations, inclusions, products and tools.
-- Check which Boudoir nail and spa treatments are also offered at Nur Yadi; retain shared content only where applicable. Remove or adapt non-applicable services.
-- Add dedicated massage-service content using the appropriate procedures in the supplied training manual. Extract the approved sequence, preparation, equipment/products, timing, consultation, hygiene, contraindications, aftercare and completion criteria as relevant.
-- Have the responsible trainer/manager verify the current techniques and safety instructions before publication; do not invent missing movements, medical claims or procedures.
-- Use existing service introduction, facing image (where appropriate), Step by Step, Products & Tools and Treatment Steps layouts. Add spreads where necessary rather than compressing content.
-- Final menu names and details await the owner's further information.
-
-## 5. Shop images and floor plan
-
-Replace branch-specific images with accurate, owner-approved Nur Yadi photographs or illustrations, including shop floor, reception, treatment stations and other relevant operational areas. Update the Contents and About visuals, chapter openers, service photographs and digital reader imagery where needed.
-
-Request the current floor plan, annotated drawing or measurements and reference photographs. Produce a new floor-plan diagram in the same editorial style as Boudoir's About spread; use a transparent background where appropriate. Confirm the actual layout and do not invent dimensions, station counts or room positions.
-
-The owner will provide further information and imagery. Aim for suitable effective resolution at the final physical print size (see PRINT.md), and keep original assets unchanged.
-
-## 6. Chapter adaptation checklist
-
-| Existing section | Nur Yadi adaptation |
+| Pages | Section |
 |---|---|
-| Covers, Contents and About | Company identity, outlet profile, logo, shop imagery and floor plan; updated contents |
-| Employee Rules & Policies | Retain applicable shared rules; confirm branch-specific policies |
-| Front Desk & Client Relations | Verify reception, bookings, consultation and client flow |
-| Inventory Management | Confirm branch-specific stock, products, tools, storage and ordering |
-| POS & Cash Handling | Confirm outlet-specific procedures |
-| Therapist Standards & Hygiene | Integrate approved massage preparation, hygiene, consultation and safety requirements |
-| Menu & Services | Update treatment names, prices, timings and images; add massage procedures |
-| Reader and print | Maintain existing design and functionality; update branch identity, page count, navigation and print proofs |
+| 1–55 | Same chapter and divider positions as Boudoir; Nur Yadi branch branding and imagery |
+| 56–57 | Menu & Services opener: Nail Salon Services, Massage Services |
+| 58–65 | Menu 1 — The Arabian Night (1A/B) |
+| 66–73 | Menu 2 — The Sahara Rituals (2A/B) |
+| 74–81 | Menu 3 — Classic Manicure & Pedicure |
+| 82–85 | Menu 4 — Express Manicure & Pedicure |
+| 86–89 | Menu 5 — The Spanish Steps — Crack Heel Treatment (Feet) |
+| 90–97 | Menu 6 — Gel Edit & The Clean Slate |
+| 98–101 | Menu 7 — Your Personal Ritual & We’re Family |
+| 102–103 | Menu 8 — The Add-On Bar |
+| 104–107 | Menu 9 — The Creative Bar |
+| 108–115 | Menu 10 — Foot Reflexology |
+| 116–121 | Menu 11 — Hand Massage |
+| 122 | Back cover |
 
-## 7. Outstanding information
+The two Velvet Veil treatments (former 5B/5C, six pages) are omitted for Nur Yadi by owner instruction. Menu 5 has no A/B suffix. The two Signature Spa Collections keep the approved italic collection label. Shared nail treatment prices and durations are carried over as a review draft, not newly verified branch prices.
 
-- [ ] Confirm company and outlet title, registration and contact information.
-- [ ] Supply the current menu with names, prices, inclusions, durations and codes.
-- [ ] Review and approve the massage-service protocols from the private source manual.
-- [ ] Confirm shared versus branch-specific policies and operational processes.
-- [ ] Supply high-resolution shop-floor photos, treatment photos and branding assets.
-- [ ] Supply or verify the actual floor plan.
-- [ ] Agree the separate edition/project strategy and final print specifications.
+## Images
 
-Do not build the new edition until the relevant details and assets are supplied and approved. Keep the existing Boudoir publication unchanged.
+Branch-specific cover, contents sketch, About badge, both floor-plan variants, Employee Rules, Front Desk, Therapist Standards, Menu & Services, and the two massage pictures use the uploaded `nur-yadi-*` assets. Shared product and treatment photographs, generic inventory/cash artwork and floral decorations remain unchanged.
+
+## Remaining review
+
+- Verify all outlet-specific pricing, timings, service inclusions and stock/tool details against the current menu.
+- Confirm Foot Reflexology duration and both massage prices (TBC); confirm trainer approval of techniques, including the proposed shoulder finishing sequence. Standalone contraindication sections have been deferred by the owner and need review before operational use.
+- Check the copied front-desk directions, inventory beverage exception, Google Sheets file, WhatsApp group names, payment/POS workflows and other branch procedures. Outlet terms were adapted where explicit; exact group names and practices have not been independently verified.
+- Verify picture crops/transparency, overflow, all reading modes, page references, and A4/B5 exports on the complete edition; the first assembly has static page/asset checks only.
+- Confirm final trim, binding, image PPI and printer requirements. See DESIGN.md and PRINT.md for the shared design and export rules.
+
+Do not overwrite Boudoir's existing chapter files or branded assets.

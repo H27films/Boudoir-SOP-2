@@ -1,0 +1,31 @@
+<style>
+.sec-left{display:flex;flex-direction:column;justify-content:flex-start;gap:4mm;padding-top:28mm}
+.sec-word{font-family:var(--fu);font-size:9pt;letter-spacing:.3em;text-transform:uppercase;color:rgba(34,33,31,.35);font-weight:500;margin:0 0 -2mm}
+.sec-kicker{font-family:var(--fnum);font-weight:600;font-variation-settings:"opsz" 100,"wght" 580;font-size:130pt;line-height:.9;letter-spacing:-.02em;color:var(--ink)}
+.sec-title{font-family:var(--fd);font-weight:400;font-size:30pt;line-height:1.08;letter-spacing:.02em;margin:0}
+.sec-rule{border:0;border-top:.5pt solid #000;margin:3mm 0 0}
+.sec-list{list-style:none;margin:0}
+.sec-list li{display:grid;grid-template-columns:14mm 1fr auto;align-items:baseline;padding:3.2mm 0}
+.sec-list .r{font-family:var(--fd);font-size:13pt;color:var(--muted)}
+.sec-list .t{font-family:var(--fd);font-weight:400;font-size:15pt;letter-spacing:.02em}
+.sec-list .pg{font-family:var(--fu);font-size:7.5pt;color:var(--muted);font-variant-numeric:tabular-nums}
+</style>
+
+<div class="spread">
+  <section class="page left">
+    <div class="sec-left">
+      <div class="sec-word">SECTION</div><div class="sec-kicker">2</div>
+      <div>
+        <h2 class="sec-title">Therapist<br>Manual</h2>
+      </div>
+    </div>
+  </section>
+  <section class="page right" style="padding-top:108mm">
+    <p class="eyebrow">In this section</p>
+    <hr class="sec-rule">
+    <ol class="sec-list">
+      <li><span class="r">V</span><span class="t">Therapist Standards &amp; Hygiene</span><span class="pg">48</span></li>
+      <li><span class="r">VI</span><span class="t">Menu &amp; Services</span><span class="pg">56</span></li>
+    </ol>
+  </section>
+</div>
