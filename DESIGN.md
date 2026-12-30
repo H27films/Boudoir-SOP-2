@@ -41,7 +41,7 @@ The shared classes are `.page.left` (inner margin on the right) and `.page.right
 | 8–19 | I. Employee Rules & Policies | `01-employee-rules.html` |
 | 20–33 | II. Front Desk & Client Relations | `02-front-desk.html` |
 | 34–39 | III. Inventory Management | `03-inventory-management.html` |
-| 40–45 | IV. POS & Cash Handling | `04-pos-cash-handling.html` |
+| 40–45 | IV. Sales & Cash Handling | `04-pos-cash-handling.html` |
 | 46–47 | Section 2: Therapist Manual | `section-2.html` |
 | 48–55 | V. Therapist Standards & Hygiene | `05-therapist-standards.html` |
 | 56–113 | VI. Menu & Services | `06-menu-services.html` |

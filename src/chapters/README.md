@@ -11,7 +11,7 @@ Chapter files in book order. `scripts/build.py` joins them in the order set by i
 | 01-employee-rules.html | Chapter 01: Employee Rules & Policies | 08–19 |
 | 02-front-desk.html | Chapter 02: Front Desk & Client Relations | 20–33 |
 | 03-inventory-management.html | Chapter 03: Inventory Management | 34–39 |
-| 04-pos-cash-handling.html | Chapter 04: POS & Cash Handling | 40–45 |
+| 04-pos-cash-handling.html | Chapter 04: Sales & Cash Handling | 40–45 |
 | section-2.html | Section 2 divider | 46–47 |
 | 05-therapist-standards.html | Chapter 05: Therapist Standards & Hygiene | 48–55 |
 | 06-menu-services.html | Chapter 06: Menu & Services | 56–113 |

@@ -24,11 +24,14 @@
   const CHAPTER_STOPS = [
     { label: 'Cover', leaf: 0 },
     { label: 'Contents', leaf: 1 },
-    { label: 'I. About', leaf: 2 },
-    { label: 'II. Front Desk', leaf: 3 },
-    { label: 'III. Menu & Services', leaf: 9 },
-    { label: 'IV. Inventory', leaf: 38 },
-    { label: 'V. POS & Cash', leaf: 41 }
+    { label: 'About', leaf: 2 },
+    { label: 'I. Employee Rules', leaf: 4 },
+    { label: 'II. Front Desk', leaf: 10 },
+    { label: 'III. Inventory', leaf: 17 },
+    { label: 'IV. Sales & Cash', leaf: 20 },
+    { label: 'V. Therapist Standards', leaf: 24 },
+    { label: 'VI. Menu & Services', leaf: 28 },
+    { label: 'Back', leaf: 57 }
   ];
 
   // Smooth gradual animated scroll with cubic ease-in-out
