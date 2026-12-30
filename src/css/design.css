@@ -72,15 +72,7 @@ body{background:var(--desk);color:var(--ink);font-family:var(--fb);padding:28px 
 .tsteps__l{font-family:var(--fb);font-size:8.6pt;line-height:1.24;color:var(--ink);display:block}
 .tsteps__line{position:absolute;height:.5pt;background:rgba(200,196,188,.65);pointer-events:none;transform:translateY(-50%);z-index:0}
 
-<<<<<<< Updated upstream
 /* Signature Spa Collections: Menu 1 and Menu 2 introduction pages */
 @font-face{font-family:"Cormorant Garamond";font-weight:300;font-style:italic;src:url("../../assets/fonts/CormorantGaramond-LightItalic.ttf") format("truetype")}
 .svc-title-group{position:relative;z-index:2;max-width:74mm}
 .collection{font:italic 300 13pt/1.1 var(--fd);letter-spacing:.015em;text-transform:none;color:var(--muted);margin:0 0 1.5mm}
-=======
-
-
-
-
-
->>>>>>> Stashed changes
