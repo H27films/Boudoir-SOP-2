@@ -950,7 +950,7 @@
     I: '../assets/illustrations/nur-yadi-employee-standards-watercolour-01.png',
     II: '../assets/illustrations/nur-yadi-front-desk-watercolour-01.png',
     III: '../assets/illustrations/inventory-management-watercolour-01-cutout.png',
-    IV: '../assets/illustrations/cash-management-watercolour-01-cutout.png',
+    IV: '../assets/illustrations/nur-yadi-cash-management-watercolour-01.png',
     V: '../assets/illustrations/nur-yadi-therapist-standards-watercolour-01.png',
     VI: '../assets/illustrations/nur-yadi-menu-services-01.jpeg',
   };
