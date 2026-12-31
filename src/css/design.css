@@ -79,6 +79,7 @@ body{background:var(--desk);color:var(--ink);font-family:var(--fb);padding:28px 
 
 /* Nur Yadi chapter illustrations: soft, asymmetric fades into the actual page.
    Alpha masks preserve the original image proportions and paper colour. */
+.photo-page img[src$="nur-yadi-employee-standards-watercolour-01.png"],
 .photo-page img[src$="nur-yadi-front-desk-watercolour-01.png"],
 .photo-page img[src$="nur-yadi-cash-management-watercolour-01.png"] {
   --fade-left: 15%;
@@ -104,4 +105,12 @@ body{background:var(--desk);color:var(--ink);font-family:var(--fb);padding:28px 
   --fade-bottom: 17%;
   --corner-a: 25% 21%;
   --corner-b: 31% 25%;
+}
+.photo-page img[src$="nur-yadi-employee-standards-watercolour-01.png"] {
+  --fade-left: 16%;
+  --fade-right: 10%;
+  --fade-top: 17%;
+  --fade-bottom: 17%;
+  --corner-a: 34% 28%;
+  --corner-b: 21% 23%;
 }
