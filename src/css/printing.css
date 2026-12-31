@@ -174,7 +174,22 @@ body.printing-open {
 }
 
 
-.printing-export { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-family: var(--fb); font-size: 16px; }
+.printing-export { display: grid; grid-template-columns: minmax(230px, 300px) minmax(0, 620px); align-items: start; gap: clamp(28px, 5vw, 80px); font-family: var(--fb); font-size: 16px; max-width: 1050px; }
+.printing-export__settings { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.printing-paper { min-width: 0; border: 0; padding: 0; margin: 16px 0 0; }
+.printing-export .printing-paper legend { padding: 0; margin: 0; }
+.printing-paper__swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 20px 0 16px; }
+.printing-paper__option { display: flex; flex-direction: column; position: relative; gap: 5px; cursor: pointer; min-width: 0; }
+.printing-paper__option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.printing-paper__swatch { display: block; position: relative; aspect-ratio: 1.15; background: var(--swatch); border: 1px solid var(--rule); }
+.printing-paper__option input:checked + .printing-paper__swatch { outline: 1px solid var(--ink); outline-offset: 3px; }
+.printing-paper__option input:focus-visible + .printing-paper__swatch { outline: 2px solid var(--ink); outline-offset: 3px; }
+.printing-paper__option input:checked + .printing-paper__swatch::after { content: "✓"; position: absolute; top: 7px; right: 8px; font: 12px var(--fu); color: var(--ink); }
+.printing-paper__name { font-family: var(--fd); font-size: 17px; line-height: 1.15; margin-top: 5px; }
+.printing-paper__hex, .printing-paper__detail { font-family: var(--fu); font-size: 10px; line-height: 1.5; color: var(--muted); }
+.printing-paper__detail { margin: 0 0 10px; }
+@media (max-width: 800px) { .printing-export { grid-template-columns: 1fr; max-width: 600px; gap: 18px; } .printing-paper { grid-row: 1; } }
+@media (max-width: 440px) { .printing-paper__swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
 .printing-export .printing-view__label { margin-top: 16px; }
 .printing-export .is-soon { opacity: .45; }
 .printing-export__save { margin-top: 20px; padding: 12px 28px; border: 1px solid currentColor; background: none; cursor: pointer; font-family: var(--fu); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: inherit; }

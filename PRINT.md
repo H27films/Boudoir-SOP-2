@@ -1,6 +1,6 @@
 # PRINT.md — Printing the Boudoir S.O.P.
 
-**Reviewed:** 30 December 2026. Current publication: 114 page sections (112 interior pages, front and back covers).
+**Reviewed:** 31 December 2026. Current publication: 114 page sections (112 interior pages, front and back covers).
 
 The base editorial design is built at A5. Final physical trim has not been selected. This guide distinguishes what is implemented from the professional printing workflow still to be built.
 
@@ -24,9 +24,10 @@ Open the website hamburger menu → **Documents → Export**.
 
 - Size: A4 (default) or B5. Custom 210 × 274 mm is disabled.
 - Type: Simple PDF; Printer PDF is disabled.
+- Colour: choose Pure White (`#FFFFFF`), Soft White (`#FCFBFA`), Natural White (`#F8F7F4`) or Current Ivory (`#F4F2EE`, default). The selection changes the shared paper colour on screen and in Simple PDF. It is remembered where browser storage is available; use real printer paper samples to choose stock. Printer PDF will omit artificial paper colour.
 - Click **Save PDF** and choose Save as PDF in the browser's print window.
 - `src/js/printing.js` injects the selected `@page` size, zero margin and scale, prepares the Scroll Edition images for printing, and calls the browser print dialog. Reader UI, duplicated editions and screen backdrops are intended to be excluded.
-- Simple PDF includes the ivory page background and both covers. It is for reading, office printing and layout proofs, not a press-ready deliverable.
+- Simple PDF includes the selected page background and both covers. It is for reading, office printing and layout proofs, not a press-ready deliverable.
 
 The **Documents → Binding** gallery is implemented and provides visual examples of binding styles and sizes. It does not choose or configure the actual production binding. The separate Investor Relations document is not part of the SOP PDF.
 
@@ -38,7 +39,7 @@ The **Documents → Binding** gallery is implemented and provides visual example
 | Method | Browser print window | Vivliostyle or approved paginated export pipeline |
 | Page order | Intended single pages including covers | Interior single pages in reading order, plus separate cover file |
 | Bleed/crop marks | No | As specified by printer |
-| Page/cover background | Ivory as on screen | No artificial background colour; stock supplies the colour |
+| Page/cover background | Selected paper colour as on screen | No artificial background colour; stock supplies the colour |
 | Colour | Browser/RGB | Printer-specified colour profile and PDF standard |
 | Cover | Included in PDF | Separate printer template for back, spine (if applicable) and front |
 

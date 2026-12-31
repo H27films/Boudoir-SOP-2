@@ -8,7 +8,7 @@
   var VIEWS = {
     export: {
       title: 'Export',
-      intro: 'Save a simple PDF for reading or an office printer. The ivory page colour is included.',
+      intro: 'Save a simple PDF for reading or an office printer. Choose the paper colour to preview on screen and include in the PDF.',
       images: null
     },
     binding: {
@@ -149,19 +149,69 @@
     b5: { label: 'B5 · 176 × 250 mm', page: '176mm 250mm', k: 1.189 }
   };
 
+  // Shared paper preview for both publications. The default remains the approved ivory.
+  var PAPERS = [
+    { key: 'pure-white', label: 'Pure White', hex: '#FFFFFF', rgb: '255, 255, 255' },
+    { key: 'soft-white', label: 'Soft White', hex: '#FCFBFA', rgb: '252, 251, 250' },
+    { key: 'natural-white', label: 'Natural White', hex: '#F8F7F4', rgb: '248, 247, 244' },
+    { key: 'ivory', label: 'Current Ivory', hex: '#F4F2EE', rgb: '244, 242, 238' }
+  ];
+  var PAPER_KEY = 'sop-paper-colour';
+  var selectedPaper = PAPERS[3];
+
+  function applyPaper(key, remember) {
+    var paper = PAPERS.find(function (item) { return item.key === key; });
+    if (!paper) return;
+    selectedPaper = paper;
+    document.documentElement.style.setProperty('--paper', paper.hex);
+    if (remember) {
+      try { window.localStorage.setItem(PAPER_KEY, paper.key); } catch (e) { /* File previews may restrict storage. */ }
+    }
+    if (panel) {
+      var radio = panel.querySelector('input[name="paper-colour"][value="' + paper.key + '"]');
+      if (radio) radio.checked = true;
+      var detail = panel.querySelector('.printing-paper__detail');
+      if (detail) detail.textContent = paper.label + ' · ' + paper.hex + ' · RGB ' + paper.rgb;
+    }
+  }
+
+  try { applyPaper(window.localStorage.getItem(PAPER_KEY), false); } catch (e) { /* Keep the default. */ }
+  window.addEventListener('storage', function (e) {
+    if (e.key === PAPER_KEY) applyPaper(e.newValue || 'ivory', false);
+  });
+
   function buildExport() {
     var box = document.createElement('div');
     box.className = 'printing-export';
     box.innerHTML =
+      '<div class="printing-export__settings">' +
       '<p class="printing-view__label">Size</p>' +
       '<label><input type="radio" name="size" value="a4" checked> ' + SIZES.a4.label + '</label>' +
       '<label><input type="radio" name="size" value="b5"> ' + SIZES.b5.label + '</label>' +
       '<label class="is-soon"><input type="radio" disabled> 210 × 274 mm (coming soon)</label>' +
       '<p class="printing-view__label">Type</p>' +
-      '<label><input type="radio" checked> Simple PDF</label>' +
-      '<label class="is-soon"><input type="radio" disabled> Printer PDF (coming soon)</label>' +
+      '<label><input type="radio" name="pdf-type" checked> Simple PDF</label>' +
+      '<label class="is-soon"><input type="radio" name="pdf-type" disabled> Printer PDF (coming soon)</label>' +
       '<button type="button" class="printing-export__save">Save PDF</button>' +
-      '<p class="printing-export__hint">In the print window, choose “Save as PDF”.</p>';
+      '<p class="printing-export__hint">In the print window, choose “Save as PDF”.</p>' +
+      '</div>' +
+      '<fieldset class="printing-paper"><legend class="printing-view__label">Colour</legend>' +
+      '<div class="printing-paper__swatches">' +
+      PAPERS.map(function (paper) {
+        return '<label class="printing-paper__option">' +
+          '<input type="radio" name="paper-colour" value="' + paper.key + '"' +
+          (paper.key === selectedPaper.key ? ' checked' : '') + '>' +
+          '<span class="printing-paper__swatch" style="--swatch:' + paper.hex + '" aria-hidden="true"></span>' +
+          '<span class="printing-paper__name">' + paper.label + '</span>' +
+          '<span class="printing-paper__hex">' + paper.hex + '</span></label>';
+      }).join('') +
+      '</div><p class="printing-paper__detail" aria-live="polite">' +
+      selectedPaper.label + ' · ' + selectedPaper.hex + ' · RGB ' + selectedPaper.rgb + '</p>' +
+      '<p class="printing-export__hint">Changes the booklet on screen and in Simple PDF. Close Export to view the pages. For professional printing, choose a physical paper sample; the future Printer PDF will omit the background colour.</p>' +
+      '</fieldset>';
+    box.querySelectorAll('input[name="paper-colour"]').forEach(function (input) {
+      input.addEventListener('change', function () { if (input.checked) applyPaper(input.value, true); });
+    });
     box.querySelector('.printing-export__save').addEventListener('click', function () {
       savePdf(SIZES[box.querySelector('input[name="size"]:checked').value]);
     });
@@ -180,6 +230,7 @@
       '* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }' +
       'html, body { margin: 0 !important; padding: 0 !important; background: var(--paper, #f3f2ef) !important; }' +
       '.printing-view { display: none !important; }' +
+      '.scroll-edition { background: var(--paper) !important; }' +
       '.scroll-edition, .scroll-edition * { animation: none !important; transition: none !important; }' +
       '.scroll-edition .spread { display: block !important; page-break-after: auto !important; }' +
       '.scroll-edition .page { zoom: ' + size.k + '; margin: 0 auto !important; box-shadow: none !important;' +
