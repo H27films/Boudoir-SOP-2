@@ -76,3 +76,32 @@ body{background:var(--desk);color:var(--ink);font-family:var(--fb);padding:28px 
 @font-face{font-family:"Cormorant Garamond";font-weight:300;font-style:italic;src:url("../../assets/fonts/CormorantGaramond-LightItalic.ttf") format("truetype")}
 .svc-title-group{position:relative;z-index:2;max-width:74mm}
 .collection{font:italic 300 13pt/1.1 var(--fd);letter-spacing:.015em;text-transform:none;color:var(--muted);margin:0 0 1.5mm}
+
+/* Nur Yadi chapter illustrations: soft, asymmetric fades into the actual page.
+   Alpha masks preserve the original image proportions and paper colour. */
+.photo-page img[src$="nur-yadi-front-desk-watercolour-01.png"],
+.photo-page img[src$="nur-yadi-cash-management-watercolour-01.png"] {
+  --fade-left: 15%;
+  --fade-right: 12%;
+  --fade-top: 20%;
+  --fade-bottom: 19%;
+  --corner-a: 30% 28%;
+  --corner-b: 25% 27%;
+  mask-image:
+    linear-gradient(to right, transparent 1%, #000 var(--fade-left)),
+    linear-gradient(to left, transparent 1%, #000 var(--fade-right)),
+    linear-gradient(to bottom, transparent 3%, #000 var(--fade-top)),
+    linear-gradient(to top, transparent 3%, #000 var(--fade-bottom)),
+    radial-gradient(ellipse var(--corner-a) at 2% 3%, transparent 0%, rgba(0,0,0,.35) 45%, #000 100%),
+    radial-gradient(ellipse var(--corner-b) at 98% 98%, transparent 0%, rgba(0,0,0,.45) 40%, #000 100%);
+  mask-composite: intersect;
+  mask-repeat: no-repeat;
+}
+.photo-page img[src$="nur-yadi-cash-management-watercolour-01.png"] {
+  --fade-left: 12%;
+  --fade-right: 16%;
+  --fade-top: 15%;
+  --fade-bottom: 17%;
+  --corner-a: 25% 21%;
+  --corner-b: 31% 25%;
+}
