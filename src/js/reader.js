@@ -31,7 +31,8 @@
     { label: 'IV. Sales & Cash', leaf: 20 },
     { label: 'V. Therapist Standards', leaf: 24 },
     { label: 'VI. Menu & Services', leaf: 28 },
-    { label: 'Back', leaf: 57 }
+    { label: 'Index', leaf: 57 },
+    { label: 'Back', leaf: 59 }
   ];
 
   // Smooth gradual animated scroll with cubic ease-in-out
@@ -576,6 +577,12 @@
         const clone = pageEl.cloneNode(true);
         sanitizeClonedSvgIds(clone, `ov-s${idx}-p${pIdx}-`);
         optimizeClonedImages(clone);
+        clone.querySelectorAll('button[data-index-folio]').forEach((ref) => {
+          const span = document.createElement('span');
+          span.className = 'index-ref';
+          span.textContent = ref.textContent;
+          ref.replaceWith(span);
+        });
         book.appendChild(clone);
 
         scaler.appendChild(book);
@@ -1215,6 +1222,17 @@
     if (activeEdition === 'flipbook') scaleFlipbook();
     if (activeEdition === 'overview') scaleOverview();
   });
+
+  // Index page references work in scroll and flipbook editions. A range opens its first page.
+  document.addEventListener('click', (event) => {
+    const ref = event.target.closest?.('button[data-index-folio]');
+    if (!ref) return;
+    const folio = Number(ref.dataset.indexFolio);
+    if (!Number.isInteger(folio) || !findPageSection(folio)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    goToChapter(folio);
+  }, true);
 
   // Initialize
   initPageCount();

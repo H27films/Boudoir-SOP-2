@@ -17,6 +17,7 @@ ORDER = [
     "05-therapist-standards.html",
     "06-menu-services.html",
     "06-massage-services.html",
+    "06z-index.html",
     "07-back-cover.html"
 ]
 

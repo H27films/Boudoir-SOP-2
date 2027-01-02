@@ -5,7 +5,7 @@
  *
  * Order of assembly:
  *   src/components/head.html        (page head, styles, reader shell top)
- *   src/chapters/*.html             (in filename order: 00, 01, 02, ...)
+ *   src/chapters/*.html             (in the explicit publication order below)
  *   src/components/foot.html        (flipbook, overview, closing tags)
  */
 import fs from 'node:fs';
@@ -22,10 +22,12 @@ export function buildPublication() {
   const foot = fs.readFileSync(path.join(SRC, 'components', 'foot.html'), 'utf-8');
 
   const chaptersDir = path.join(SRC, 'chapters');
-  const chapterFiles = fs
-    .readdirSync(chaptersDir)
-    .filter((name) => name.endsWith('.html') && /^\d{2}/.test(name))
-    .sort();
+  const chapterFiles = [
+    '00-front-matter.html', 'contents.html', '00-about.html', 'section-1.html',
+    '01-employee-rules.html', '02-front-desk.html', '03-inventory-management.html',
+    '04-pos-cash-handling.html', 'section-2.html', '05-therapist-standards.html',
+    '06-menu-services.html', '06z-index.html', '07-back-cover.html'
+  ];
 
   const parts = [head];
   for (const name of chapterFiles) {
