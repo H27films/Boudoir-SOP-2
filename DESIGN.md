@@ -1,4 +1,4 @@
-# DESIGN.md: BOUDOIR S.O.P. 2026
+# DESIGN.md: BOUDOIR S.O.P. 2027
 
 **Reviewed:** 30 December 2026 — current 114-page publication.
 
@@ -143,7 +143,7 @@ Use locally bundled font files from `assets/fonts/`; do not rely on installed sy
 
 ## 7. Website reader (not printed)
 
-- `#edition-hero`: editorial collage with `front-cover-hands-01.jpg` (distinct from the current printed cover image), `hand-spa-water-01.jpg`, and transparent `floor-plan-01-hero-transparent.png`; three edition controls, stacked S.O.P. / 2026 title, metadata and dynamic page count. The prior floating pedicure accent is no longer in the hero markup.
+- `#edition-hero`: editorial collage with `front-cover-hands-01.jpg` (distinct from the current printed cover image), `hand-spa-water-01.jpg`, and transparent `floor-plan-01-hero-transparent.png`; three edition controls, stacked S.O.P. / 2027 title, metadata and dynamic page count. The prior floating pedicure accent is no longer in the hero markup.
 - Sticky reader bar: Boudoir, Scroll, Flipbook, Overview, Top and hamburger menu. The full-screen chapter menu provides chapter jumps and edition actions including Print.
 - Scroll Edition: continuous full-scale publication spreads; the source for browser printing.
 - Flipbook Edition: 114 pages represented by 57 digital double-sided leaves on pale Carrara marble; page-turn and binding shadows, paper stacks, arrows, scrubber, keyboard/touch controls, chapter jumps and back cover.

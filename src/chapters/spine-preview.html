@@ -66,7 +66,7 @@
     align-items: center;
   }
 
-  /* Option C: title at the top (reads first), Boudoir // 2026 at the bottom (reads last) */
+  /* Option C: title at the top (reads first), Boudoir // 2027 at the bottom (reads last) */
   .title-serif {
     font-family: var(--serif);
     font-weight: 400;
@@ -106,7 +106,7 @@
   </label>
   <label>Option
     <select id="option">
-      <option value="c" selected>C: Standard Operating Procedures + Boudoir // 2026</option>
+      <option value="c" selected>C: Standard Operating Procedures + Boudoir // 2027</option>
       <option value="a">A: S.O.P. (large)</option>
       <option value="b">B: Standard Operating Procedures (small)</option>
       <option value="none">No spine text</option>
@@ -126,18 +126,18 @@
         <!-- Option C -->
         <div id="optC" class="spine-opt">
           <span class="txt title-serif">S.O.P.</span>
-          <span class="txt end-sans">Boudoir // 2026</span>
+          <span class="txt end-sans">Boudoir // 2027</span>
         </div>
         <!-- Option A -->
         <div id="optA" class="spine-opt hidden">
           <span class="txt brand">Boudoir</span>
           <span class="txt sop">S.O.P.</span>
-          <span class="txt year">// 2026</span>
+          <span class="txt year">// 2027</span>
         </div>
         <!-- Option B -->
         <div id="optB" class="spine-opt hidden">
           <span class="txt small-title">Standard Operating Procedures</span>
-          <span class="txt year">Boudoir // 2026</span>
+          <span class="txt year">Boudoir // 2027</span>
         </div>
       </div>
     </div>
@@ -182,7 +182,7 @@
     optB.classList.toggle('hidden', opt !== 'b');
     spine.style.display = opt === 'none' ? 'none' : 'flex';
 
-    cap.textContent = opt === 'c' ? 'Option C: title at top, Boudoir // 2026 at bottom'
+    cap.textContent = opt === 'c' ? 'Option C: title at top, Boudoir // 2027 at bottom'
                     : opt === 'a' ? 'Option A: S.O.P. (large)'
                     : opt === 'b' ? 'Option B: Standard Operating Procedures (small)'
                     : 'No spine text';

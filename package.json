@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "BOUDOIR S.O.P. 2026 static editorial publication",
+  "description": "BOUDOIR S.O.P. 2027 static editorial publication",
   "scripts": {
     "build": "node scripts/build.js",
     "dev": "node server.js",

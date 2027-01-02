@@ -1,4 +1,4 @@
-# Nur Yadi S.O.P. 2026
+# Nur Yadi S.O.P. 2027
 
 **Status:** First assembled review draft — 30 December 2026. Not a final operational or print-approved edition.
 

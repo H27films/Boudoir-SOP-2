@@ -186,7 +186,7 @@
         endpaper.className = 'book-back-cover';
         endpaper.innerHTML =
           '<p class="book-back-cover__mark">Boudoir</p>' +
-          '<p class="book-back-cover__sub">Standard Operating Procedure · 2026</p>';
+          '<p class="book-back-cover__sub">Standard Operating Procedure · 2027</p>';
         back.appendChild(endpaper);
       }
       const backShade = document.createElement('div');
@@ -542,10 +542,10 @@
       const spine = document.createElement('div');
       spine.className = 'overview-spine';
       spine.setAttribute('role', 'img');
-      spine.setAttribute('aria-label', 'Book spine: S.O.P., Boudoir 2026');
+      spine.setAttribute('aria-label', 'Book spine: S.O.P., Boudoir 2027');
       spine.innerHTML = '<div class="overview-spine__face">'
         + '<span class="overview-spine__title">S.O.P.</span>'
-        + '<span class="overview-spine__end">Boudoir // 2026</span></div>';
+        + '<span class="overview-spine__end">Boudoir // 2027</span></div>';
       host.appendChild(spine);
     }
 
